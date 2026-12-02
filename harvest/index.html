@@ -129,7 +129,12 @@ tbody tr:hover{background:#faf9f5}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;width:100%}
 input.cell{width:84px;max-width:22vw;min-height:44px;padding:6px 8px;text-align:right}
-input.cell.e{width:72px}
+input.cell.e{width:88px}
+.esteps{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}.esteps span{background:var(--soft);color:var(--mute);border-radius:999px;padding:7px 14px}.esteps .now{background:var(--green-d);color:#fff;font-weight:600}.esteps .done{background:var(--green-s);color:var(--green);font-weight:600}
+.etick{color:var(--green);font-weight:700}table.est th.grp{text-align:center;border-bottom:0;padding-bottom:0;color:var(--ink)}
+.eblk{padding:12px 0;border-bottom:1px solid var(--line)}.eblk.etot{border-bottom:0;border-top:2px solid var(--ink)}.ein{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.ein label{font-size:12px;font-weight:620;color:var(--mute);display:flex;flex-direction:column;gap:4px}.ein input.cell.e{width:100%;max-width:none;text-align:left}.eout{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}
+table.cmp th{white-space:normal}table.cmp td{white-space:normal}
+@media(max-width:640px){.esteps{gap:5px}.esteps span{padding:5px 9px;font-size:12px}input.cell.e{width:60px;padding:6px}table.est td,table.est th{padding-left:5px;padding-right:5px}table.est{font-size:14px}table.cmp td,table.cmp th{padding-left:6px;padding-right:6px}}
 table.est th{white-space:normal;vertical-align:bottom;line-height:1.25}table.est td.calc{background:var(--soft)}table.est input:disabled{background:var(--soft);color:var(--ink);opacity:1}
 label.f{display:block;font-size:13px;font-weight:620;color:var(--mute);margin:10px 0 4px}
 .fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
@@ -369,7 +374,7 @@ var FIREBASE_CONFIG = window.HT_CONFIG || null;
 var EMU = /[?&]emu=1/.test(location.search);
 var TEST = /[?&]test=1/.test(location.search);
 var ADMIN_EMAIL = 'wian@kettel.co.za';
-var APP_VERSION = '1.7.2';
+var APP_VERSION = '1.8.0';
 var HIST = {"2025":[["2025-01-20","EBC",55,30],["2025-01-21","EBC",59,30],["2025-01-22","EBC",59,30],["2025-01-23","EBC",53,32],["2025-01-24","EBC",40,25],["2025-01-27","EBC",0,27],["2025-01-28","EBC",0,21],["2025-01-29","EBC",0,13],["2025-02-06","PTR",30,17],["2025-02-07","PTR",30,21],["2025-02-10","PTR",30,24],["2025-02-11","PTR",39,39],["2025-02-12","PTR",49,53],["2025-02-13","PTR",39,53],["2025-02-14","PTR",51,56],["2025-02-17","PTR",35,30],["2025-02-18","PTR",57,39],["2025-02-19","PTR",47,63],["2025-02-20","PTR",49,37],["2025-02-21","PTR",37,45],["2025-02-24","PTR",43,58],["2025-02-25","PTR",10,31],["2025-03-11","FRL",55,8],["2025-03-12","FRL",59,9],["2025-03-13","FRL",69,14],["2025-03-14","FRL",56,5],["2025-03-17","FRL",77,14],["2025-03-18","FRL",36,9],["2025-01-20","RSM",7,1],["2025-01-21","RSM",9,2],["2025-01-22","RSM",7,2],["2025-01-23","RSM",0,5],["2025-01-26","CLP",4,2],["2025-01-27","CLP",0,8],["2025-01-28","CLP",0,3]],"2026":[["2026-01-07","EBC",30,13],["2026-01-08","EBC",19,16],["2026-01-09","EBC",8,5],["2026-01-14","EBC",23,16],["2026-01-15","EBC",22,17],["2026-01-18","EBC",20,14],["2026-01-19","EBC",21,28],["2026-01-20","EBC",17,18],["2026-01-21","EBC",0,29],["2026-01-22","EBC",2,33],["2026-01-23","EBC",0,0],["2026-01-24","EBC",2,38],["2026-01-27","EBC",5,45],["2026-01-28","EBC",0,8],["2026-02-16","PTR",34,31],["2026-02-17","PTR",55,45],["2026-02-18","PTR",52,50],["2026-02-19","PTR",57,54],["2026-02-20","PTR",54,54],["2026-02-21","PTR",24,21],["2026-02-23","PTR",40,45],["2026-02-24","PTR",36,57],["2026-02-25","PTR",40,51],["2026-02-26","PTR",0,124],["2026-02-27","PTR",0,85],["2026-03-02","PTR",0,79],["2026-03-03","PTR",0,88],["2026-03-04","PTR",0,70],["2026-03-05","PTR",0,102],["2026-03-06","PTR",0,28],["2026-03-09","FRL",94,11],["2026-03-10","FRL",94,15],["2026-03-11","FRL",82,20],["2026-03-12","FRL",80,20],["2026-03-13","FRL",70,21],["2026-03-16","FRL",70,15],["2026-03-17","FRL",35,22],["2026-01-20","RSM",0,18],["2026-01-21","RSM",0,25],["2026-01-22","RSM",0,9],["2026-01-20","CLP",0,6],["2026-01-21","CLP",0,9],["2026-01-22","CLP",0,2]]};   // whiteboard bins: [date, variety, export, juice]; juice includes canning (2025)
 
 var VARIETIES = [
@@ -397,8 +402,8 @@ var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr
 function nice(s){ var d=parseYmd(s); return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]; }
 function niceShort(s){ var d=parseYmd(s); return d.getDate()+' '+MON[d.getMonth()]; }
 function Rk(n){ return Math.round(n*100)%100 ? R(n) : 'R'+fmt(n); }   // headline money: drop ,00
-function R(n){ return 'R'+(Math.round(n*100)/100).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-function fmt(n,dp){ dp=dp||0; return (Math.round(n*Math.pow(10,dp))/Math.pow(10,dp)).toLocaleString('en-ZA',{minimumFractionDigits:dp,maximumFractionDigits:dp}); }
+function R(n){ return 'R'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmt(n,dp){ dp=dp||0; return (Math.round(n*Math.pow(10,dp))/Math.pow(10,dp)).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp}); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 function normUid(s){ var h=String(s||'').toUpperCase().replace(/[^0-9A-F]/g,''); return h.length<4?'':h.match(/.{1,2}/g).join(':'); }
 function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('on');},2200); }
@@ -1109,7 +1114,7 @@ VIEWS.season=function(el){
 var EST_VARS=['EBC','PTR','FRL'];                       // in harvest order
 var EST_READ=[['r1','First reading'],['r2','Second reading'],['final','Final reading']];
 var EST_DAYS={EBC:10,PTR:10,FRL:6};                     // planned picking days until Fanus changes them
-// Fanus's Oesskatting 2027 spreadsheet: branches per tree, fruit per branch, fruit weight (g), export %
+// Fanus's Oesskatting 2027 spreadsheet: his fruit per tree is the product of the first two figures; then fruit weight (g), export %
 var EST_FANUS={'1':[24,18,180,70],'2':[26,9,180,70],'4':[20,12,180,70],'5':[20,10,180,70],'3':[23,11,160,70],'6':[23,9,160,70],'7':[22,6,145,85],
   '8a':[22,6,145,85],'8b':[18,4,145,85]};
 var EST_PARTS={'8':{'8a':[2323,1.5],'8b':[2119,1.5]}};   // trees and hectares of each part, from Fanus's sheet
@@ -1137,11 +1142,12 @@ function estDraft(){ var w=estGet('work'); if (EST_LOCAL && EST_LOCAL.season===S
       if (parts){ r.trees=parts[id][0]; r.ha=parts[id][1]; } else { delete r.trees; delete r.ha; } }); });
   EST_VARS.forEach(function(c){ d.vars[c]=d.vars[c]||{}; if (d.vars[c].days==null) d.vars[c].days=EST_DAYS[c]; if (d.vars[c].can==null) d.vars[c].can=0; });
   return d; }
+function estFpt(r){ return estFilled(r.fpt) ? +r.fpt : (+r.br||0)*(+r.fr||0); }
 function estRows(d, code){ var a=[]; for (var k in d.rows){ var r=d.rows[k]; if (!code || r.variety===code) a.push(Object.assign({id:k}, r)); }
   return a.sort(function(x,y){ return (EST_VARS.indexOf(x.variety)-EST_VARS.indexOf(y.variety)) || (+x.block-+y.block) || (x.id<y.id?-1:1); }); }
 // one block: fruit count -> tons -> bins
 function estRow(r, d){ var b=blockById(r.block)||{}, trees=estFilled(r.trees)?+r.trees:(+b.trees||0), ha=estFilled(r.ha)?+r.ha:(+b.ha||0);
-  var fpt=(+r.br||0)*(+r.fr||0), count=fpt*(+r.g||0)/1000*trees/1000, over=estFilled(r.final);
+  var fpt=estFpt(r), count=fpt*(+r.g||0)/1000*trees/1000, over=estFilled(r.final);
   var fin=over?+r.final:count, expT=fin*(+r.exp||0)/100, nonT=fin-expT;
   return {trees:trees, ha:ha, fpt:fpt, count:count, ctha:ha?count/ha:0, fin:fin, over:over, expT:expT, nonT:nonT, expB:expT*1000/kgE(d), nonB:nonT*1000/kgJ(d)}; }
 function estSum(d, code){ var t={trees:0,ha:0,count:0,fin:0,expT:0,expB:0,nonB:0,gw:0,gn:0,n:0};
@@ -1150,73 +1156,100 @@ function estSum(d, code){ var t={trees:0,ha:0,count:0,fin:0,expT:0,expB:0,nonB:0
   t.bins=t.expB+t.nonB; t.g=t.gn?t.gw/t.gn:0; t.bags=t.bins*((d&&d.bpb)||S().bagsPerBin);
   var can=0; (code?[code]:EST_VARS).forEach(function(c){ var v=(d.vars||{})[c]||{}; if (+v.can){ var s=code?t:estSum(d,c); can+=s.nonB*(+v.can)/100; } }); t.canB=can;
   return t; }
-function estHasData(d){ return estRows(d).some(function(r){ return ((+r.br)&&(+r.fr)&&(+r.g)) || estFilled(r.final); }); }
+function estHasData(d){ return estRows(d).some(function(r){ return (estFpt(r)>0 && (+r.g)>0) || estFilled(r.final); }); }
 function upDown(now, was){ if (!was) return ''; var p=Math.round((now-was)/was*100); return p===0 ? 'the same' : Math.abs(p)+'% '+(p>0?'up':'down'); }
 function estSaveWork(d){ d.at=Date.now(); d.by=ME.name; EST_LOCAL=JSON.parse(JSON.stringify(d)); Store.put('estimates', d); }
 
+// last season's export share needs a word of explanation where the season was unusual
+var EST_NOTES={'2026':{PTR:'Last season packing stopped partway through the Packham\'s harvest. Picked on time, about 49% went to export.'}};
+// average weight of the export fruit per season, from the pack-out reports (cartons per count size). Filled in as the reports are read.
+var EST_LASTG={};
+function estRowFilled(r){ return estFpt(r)>0 && (+r.g)>0 && estFilled(r.exp); }
+function estVarFilled(d, code){ var rs=estRows(d,code); return rs.length>0 && rs.every(estRowFilled); }
+function estNextReading(){ return EST_READ.filter(function(x){ return !estGet(x[0]); })[0] || EST_READ[2]; }
+
 VIEWS.estimate=function(el){
-  var st=S(), d=estDraft(), fin=estGet('final'), locked=!!fin, tab=VIEW.eTab||'sum';
+  var st=S(), d=estDraft(), fin=estGet('final'), locked=!!fin;
   var src=locked?fin:d, hasData=estHasData(src), dis=locked?' disabled':'';
-  var h='<div class="bar"><h2>Harvest estimate '+esc(st.seasonLabel)+'</h2><div class="seg" id="eTab">'+
-    EST_VARS.map(function(c){ return '<button data-v="'+c+'">'+esc(vShort(c))+'</button>'; }).join('')+'<button data-v="sum">Summary</button></div></div>';
+  var tab=VIEW.eTab||(hasData?'sum':EST_VARS[0]);
+  var allFilled=EST_VARS.every(function(c){ return estVarFilled(src,c); }), next=estNextReading(), PHONE=window.innerWidth<640;
+  var h='<div class="bar"><h2>Harvest estimate '+esc(st.seasonLabel)+'</h2>'+(locked?'':'<button class="btn p" id="eSave"'+(hasData?'':' disabled')+'>Save '+next[1].toLowerCase()+'</button>')+'</div>';
   if (Store.denied('estimates')) h+='<div class="note">The estimate cannot be saved yet. The Firebase rules need the update that came with version 1.7. Ask Wian to paste the new rules.</div>';
   if (locked) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">The <b>final reading</b> was saved on '+niceShort(fin.date)+' by '+esc(fin.by)+' and is locked. The season is tracked against it.</span><button class="btn sm" id="eUnlock">Unlock to change</button></div>';
-  else if (!hasData) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px"><b>No estimate yet.</b> Open a variety and type the fruit counts per block, or start from the figures in Fanus\'s 2027 spreadsheet.</span><button class="btn sm" id="eFanus">Use the spreadsheet figures</button></div>';
+  else {
+    var s1=allFilled?'done':'now', s2=allFilled?(tab==='sum'?'done':'now'):'', s3=allFilled&&tab==='sum'?'now':'';
+    h+='<div class="esteps"><span class="'+s1+'">1. Enter the fruit count per block</span><span class="'+s2+'">2. Check against last season</span><span class="'+s3+'">3. Save a reading</span></div>';
+    if (!hasData) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px"><b>No estimate yet.</b> Open each variety and type the fruit per tree, fruit weight and export % for its blocks. Or start from the figures in Fanus\'s 2027 spreadsheet.</span><button class="btn sm" id="eFanus">Use the spreadsheet figures</button></div>';
+  }
+  h+='<div class="seg" id="eTab" style="align-self:flex-start">'+EST_VARS.map(function(c){ return '<button data-v="'+c+'">'+esc(vShort(c))+(estVarFilled(src,c)?' <span class="etick" aria-label="filled in">✓</span>':'')+'</button>'; }).join('')+'<button data-v="sum">Summary</button></div>';
 
   if (tab!=='sum'){
-    var rows=estRows(src,tab), T=estSum(src,tab), L=lastSeason(tab), lastTha=T.ha?L.tons/T.ha:0, warns=[], vr=src.vars[tab]||{};
-    h+='<div class="card"><h3>'+esc(vName(tab))+': fruit count per block</h3><div class="small mute" style="margin-bottom:8px">Type in the white boxes; the rest is worked out. Final tons starts as the fruit count. Type another figure there if you trust it more. Export bin '+fmt(kgE(src))+' kg, juice bin '+fmt(kgJ(src))+' kg, '+((src&&src.bpb)||st.bagsPerBin)+' bags a bin (Settings).</div>'+
-      '<div class="tw"><table class="est"><thead><tr><th>Block</th><th class="r">Trees</th><th class="r">Ha</th><th class="r">Branches<br>per tree</th><th class="r">Fruit per<br>branch</th><th class="r">Fruit<br>weight (g)</th><th class="r">Count<br>says (t)</th><th class="r">t/ha</th><th class="r">Final (t)</th><th class="r">Export %</th><th class="r">Export<br>bins</th><th class="r">Non-export<br>bins</th></tr></thead><tbody>';
-    rows.forEach(function(r){ var c=estRow(r,src), odd=lastTha && c.count && (c.ctha>lastTha*1.4 || c.ctha<lastTha*0.5);
-      if (odd) warns.push('<b>'+esc(r.name)+':</b> the count gives '+fmt(c.ctha,1)+' t/ha. Last season '+esc(vShort(tab))+' averaged '+fmt(lastTha,1)+' t/ha.'+(c.over?' Final figure set to '+fmt(c.fin,1)+' t.':''));
-      function inp(f,val,ph){ return '<input class="cell e" type="number" inputmode="decimal" min="0" step="any" data-r="'+r.id+'" data-f="'+f+'" value="'+(estFilled(val)?val:'')+'"'+(ph?' placeholder="'+ph+'"':'')+' aria-label="'+esc(r.name)+' '+f+'"'+dis+'>'; }
-      h+='<tr><td class="nowrap"><b>'+esc(r.name)+'</b></td><td class="r num">'+fmt(c.trees)+'</td><td class="r num">'+fmt(c.ha,1)+'</td>'+
-        '<td class="r">'+inp('br',r.br)+'</td><td class="r">'+inp('fr',r.fr)+'</td><td class="r">'+inp('g',r.g)+'</td>'+
-        '<td class="r num calc" data-c="'+r.id+'|count">'+(c.count?fmt(c.count,1):'')+'</td><td class="r num calc" data-c="'+r.id+'|ctha"'+(odd?' style="color:var(--amber-t);font-weight:700"':'')+'>'+(c.count?fmt(c.ctha,1):'')+'</td>'+
-        '<td class="r">'+inp('final',r.final,c.count?fmt(c.count,1):'')+'</td><td class="r">'+inp('exp',r.exp)+'</td>'+
+    var rows=estRows(src,tab), T=estSum(src,tab), L=lastSeason(tab), lastKg=T.trees?L.tons*1000/T.trees:0, warns=[], vr=src.vars[tab]||{};
+    h+='<div class="card"><h3>'+esc(vShort(tab))+'</h3><div class="small mute" style="margin-bottom:8px">Type three figures per block. The app works out the tons and bins.</div>'+
+      (PHONE?'':'<div class="tw"><table class="est"><thead><tr><th></th><th class="grp" colspan="3">You type</th><th class="grp" colspan="3">Worked out</th></tr>'+
+      '<tr><th>Block</th><th class="r">Fruit per tree</th><th class="r">Fruit weight (g)</th><th class="r">Export %</th><th class="r">Tons</th><th class="r">Export bins</th><th class="r">Juice bins</th></tr></thead><tbody>');
+    rows.forEach(function(r){ var c=estRow(r,src), kg=c.fpt*(+r.g||0)/1000, odd=lastKg && kg && (kg>lastKg*1.4 || kg<lastKg*0.5);
+      if (odd) warns.push('<b>'+esc(r.name)+':</b> the fruit count gives '+fmt(kg)+' kg per tree. Last season '+esc(vShort(tab))+' averaged '+fmt(lastKg)+' kg per tree.'+(c.over?' The tons were adjusted to '+fmt(c.fin,1)+'.':''));
+      function inp(f,val){ return '<input class="cell e" type="number" inputmode="decimal" min="0" step="any" data-r="'+r.id+'" data-f="'+f+'" value="'+(estFilled(val)&&+val?val:(f==='exp'&&estFilled(val)?val:''))+'" aria-label="'+esc(r.name)+' '+({fpt:'fruit per tree',g:'fruit weight in grams',exp:'export percent'})[f]+'"'+dis+'>'; }
+      var adjHtml=(c.over?' <span class="tag a">Adjusted</span>':''), adjLink=(locked?'':'<a href="#" data-adj="'+r.id+'">'+(c.over?'Change':'Adjust')+'</a>');
+      if (PHONE){ h+='<div class="eblk"><div><b>'+esc(r.name)+'</b> <span class="small mute">'+fmt(c.trees)+' trees · '+fmt(c.ha,1)+' ha</span></div>'+
+        '<div class="ein"><label>Fruit per tree'+inp('fpt',c.fpt)+'</label><label>Fruit weight (g)'+inp('g',r.g)+'</label><label>Export %'+inp('exp',r.exp)+'</label></div>'+
+        '<div class="eout"><b><span data-c="'+r.id+'|tons">'+(c.fin?fmt(c.fin,1):'0')+'</span> tons</b>'+adjHtml+' · <span data-c="'+r.id+'|expB">'+fmt(c.expB)+'</span> export bins · <span data-c="'+r.id+'|nonB">'+fmt(c.nonB)+'</span> juice bins'+
+        '<div class="small mute">'+(c.over?'count says <span data-c="'+r.id+'|count">'+fmt(c.count,1)+'</span> · ':'')+adjLink+'</div></div></div>'; return; }
+      h+='<tr><td><b>'+esc(r.name)+'</b><div class="small mute nowrap">'+fmt(c.trees)+' trees · '+fmt(c.ha,1)+' ha</div></td>'+
+        '<td class="r">'+inp('fpt',c.fpt)+'</td><td class="r">'+inp('g',r.g)+'</td><td class="r">'+inp('exp',r.exp)+'</td>'+
+        '<td class="r num calc"><b data-c="'+r.id+'|tons">'+(c.fin?fmt(c.fin,1):'')+'</b>'+(c.over?' <span class="tag a">Adjusted</span>':'')+
+          '<div class="small mute nowrap">'+(c.over?'count says <span data-c="'+r.id+'|count">'+fmt(c.count,1)+'</span>':'')+(locked?'':(c.over?' · ':'')+'<a href="#" data-adj="'+r.id+'">'+(c.over?'Change':'Adjust')+'</a>')+'</div></td>'+
         '<td class="r num calc" data-c="'+r.id+'|expB">'+(c.fin?fmt(c.expB):'')+'</td><td class="r num calc" data-c="'+r.id+'|nonB">'+(c.fin?fmt(c.nonB):'')+'</td></tr>'; });
-    h+='<tr class="tot"><td>'+esc(vShort(tab))+'</td><td class="r num">'+fmt(T.trees)+'</td><td class="r num">'+fmt(T.ha,1)+'</td><td></td><td></td><td class="r num" data-c="T|g">'+(T.g?fmt(T.g):'')+'</td><td class="r num" data-c="T|count">'+fmt(T.count,1)+'</td><td class="r num" data-c="T|ctha">'+(T.ha?fmt(T.count/T.ha,1):'')+'</td><td class="r num" data-c="T|fin">'+fmt(T.fin,1)+'</td><td class="r num" data-c="T|exp">'+(T.fin?pct(T.expT,T.fin)+'%':'')+'</td><td class="r num" data-c="T|expB">'+fmt(T.expB)+'</td><td class="r num" data-c="T|nonB">'+fmt(T.nonB)+'</td></tr></tbody></table></div>'+
+    h+=(PHONE ? '<div class="eblk etot"><b>'+esc(vShort(tab))+' total</b><div class="eout"><b><span data-c="T|tons">'+fmt(T.fin,1)+'</span> tons</b> · <span data-c="T|expB">'+fmt(T.expB)+'</span> export bins · <span data-c="T|nonB">'+fmt(T.nonB)+'</span> juice bins · <span data-c="T|exp">'+(T.fin?pct(T.expT,T.fin)+'%':'')+'</span> export</div></div>'
+      : '<tr class="tot"><td>'+esc(vShort(tab))+' total</td><td></td><td></td><td class="r num" data-c="T|exp">'+(T.fin?pct(T.expT,T.fin)+'%':'')+'</td><td class="r num" data-c="T|tons">'+fmt(T.fin,1)+'</td><td class="r num" data-c="T|expB">'+fmt(T.expB)+'</td><td class="r num" data-c="T|nonB">'+fmt(T.nonB)+'</td></tr></tbody></table></div>')+
       warns.map(function(w){ return '<div class="small" style="color:var(--amber-t);margin-top:8px">'+w+'</div>'; }).join('')+
-      '<div class="small mute" style="margin-top:8px">Trees and hectares come from Orchards. Blok 8 is estimated as 8a and 8b, as on Fanus\'s sheet.</div></div>';
-    // check against last season + picking plan
-    var diff=T.bins-L.bins;
-    h+='<div class="grid g2"><div class="card"><h3>Check against last season</h3><div class="small mute" style="margin-bottom:8px">Per variety. Last season\'s juice bins were not recorded per block.</div>'+
-      '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">'+
-        '<div class="stat est"><b class="num">'+fmt(T.bins)+'</b><span>bins this estimate · '+fmt(T.fin)+' t · '+fmt(T.bags)+' bags</span></div>'+
-        '<div class="stat"><b class="num">'+fmt(L.bins)+'</b><span>bins last season · '+fmt(L.exp)+' export, '+fmt(L.juice)+' juice</span></div>'+
-        '<div class="stat"><b>'+(T.bins&&L.bins?upDown(T.bins,L.bins):'n/a')+'</b><span>'+(T.bins&&L.bins?fmt(Math.abs(diff))+(diff<0?' fewer':' more')+' bins than last season':'against last season')+'</span></div>'+
-      '</div>'+
-      '<div class="list-row" style="margin-top:10px"><span style="flex:1">Fruit weight last season (g)</span><input class="cell v" type="number" inputmode="decimal" min="0" data-vf="lastG" value="'+(estFilled(vr.lastG)?vr.lastG:'')+'" aria-label="Fruit weight last season"'+dis+'></div>'+
-      '<div class="list-row"><span class="mute" style="flex:1">Fruit weight this estimate</span><b>'+(T.g?fmt(T.g)+' g'+(+vr.lastG?' · '+upDown(T.g,+vr.lastG):''):'n/a')+'</b></div></div>'+
+      '<div class="small mute" style="margin-top:8px">Export bin '+fmt(kgE(src))+' kg · juice bin '+fmt(kgJ(src))+' kg · '+((src&&src.bpb)||st.bagsPerBin)+' bags a bin (Settings). Juice bins include any fruit sent to canning.</div>'+
+      '<details class="small" style="margin-top:8px"'+(+vr.can?' open':'')+'><summary class="mute" style="cursor:pointer">More options</summary><div class="list-row" style="max-width:420px"><span style="flex:1">Of the juice bins, % going to canning</span><input class="cell v" type="number" inputmode="decimal" min="0" max="100" data-vf="can" value="'+(+vr.can||0)+'" aria-label="Canning percent"'+dis+'></div>'+
+        (T.canB?'<div class="mute">'+fmt(T.canB)+' bins to canning, '+fmt(T.nonB-T.canB)+' to juice.</div>':'')+'</details></div>';
+    // check against last season: nothing to type
+    var estKg=T.trees?T.fin*1000/T.trees:0, eShare=T.fin?pct(T.expT,T.fin):0, lShare=L.tons?pct(L.exp*kgE()/1000,L.tons):0, sd=eShare-lShare, lg=(EST_LASTG[L.year]||{})[tab], note=(EST_NOTES[L.year]||{})[tab];
+    function cmpRow(lab,a,b,df,warn){ return '<tr><td>'+lab+'</td><td class="r num"><b>'+a+'</b></td><td class="r num">'+b+'</td><td class="r"'+(warn?' style="color:var(--amber-t);font-weight:700"':'')+'>'+df+'</td></tr>'; }
+    h+='<div class="grid g2"><div class="card"><h3>Check against last season</h3><div class="small mute" style="margin-bottom:6px">Nothing to type here. Last season comes from the whiteboard bins'+(lg?' and the pack-out reports':'')+'.</div>'+
+      '<div class="tw"><table class="cmp"><thead><tr><th>'+esc(vShort(tab))+'</th><th class="r">This estimate</th><th class="r">Last season</th><th class="r">Difference</th></tr></thead><tbody>'+
+      (T.bins ?
+        cmpRow('Total bins', fmt(T.bins), fmt(L.bins), upDown(T.bins,L.bins), Math.abs(T.bins-L.bins)/L.bins>=0.4)+
+        cmpRow('Kg per tree', fmt(estKg), fmt(lastKg), upDown(Math.round(estKg),Math.round(lastKg)), false)+
+        cmpRow('Export share (of the tons)', eShare+'%', lShare+'%', Math.abs(sd)>=20?'Much '+(sd>0?'higher':'lower')+' than last season':(Math.abs(sd)<3?'About the same':Math.abs(sd)+' points '+(sd>0?'higher':'lower')), Math.abs(sd)>=20)+
+        cmpRow('Fruit weight, export fruit', T.g?fmt(T.g)+' g':'', lg?fmt(lg)+' g':'<span class="mute">Still to come</span>', lg&&T.g?(Math.round((T.g-lg)/lg*100)===0?'The same':Math.abs(Math.round((T.g-lg)/lg*100))+'% '+(T.g>lg?'heavier':'lighter')):'', false)
+        : '<tr><td colspan="4" class="mute">Fill in the blocks above to see the comparison.</td></tr>')+
+      '</tbody></table></div>'+(note&&T.bins?'<div class="small mute" style="margin-top:8px">'+esc(note)+'</div>':'')+
+      (!lg&&T.bins?'<div class="small mute" style="margin-top:6px">Last season\'s export fruit weight will be worked out from the pack-out reports.</div>':'')+'</div>'+
       '<div class="card"><h3>Picking plan</h3><div class="small mute" style="margin-bottom:8px">Sets the straight line on the Season page.</div>'+
       '<div class="list-row"><span style="flex:1">Planned picking days</span><input class="cell v" type="number" inputmode="numeric" min="1" max="60" data-vf="days" value="'+(vr.days||'')+'" aria-label="Planned picking days"'+dis+'></div>'+
       '<div class="list-row"><span class="mute" style="flex:1">Last season it took</span><b>'+L.days+' picking days</b></div>'+
-      '<div class="list-row"><span class="mute" style="flex:1">Bins a day needed</span><b class="num">'+(T.bins&&vr.days?fmt(T.bins/vr.days):'n/a')+'</b></div>'+
-      '<div class="list-row"><span style="flex:1">Of the non-export fruit, to canning %</span><input class="cell v" type="number" inputmode="decimal" min="0" max="100" data-vf="can" value="'+(+vr.can||0)+'" aria-label="Canning percent"'+dis+'></div>'+
-      (T.canB?'<div class="small mute" style="margin-top:6px">'+fmt(T.canB)+' bins to canning, '+fmt(T.nonB-T.canB)+' to juice.</div>':'')+'</div></div>';
+      '<div class="list-row"><span class="mute" style="flex:1">Bins a day needed</span><b class="num">'+(T.bins&&vr.days?fmt(T.bins/vr.days):'n/a')+'</b></div></div></div>';
   } else {
-    var F=estSum(src,null), lastAll=0; EST_VARS.forEach(function(c){ lastAll+=lastSeason(c).bins; });
-    h+='<div class="grid g4"><div class="card kpi hero"><div class="lbl">Estimated crop</div><div class="val num">'+(hasData?fmt(F.bins)+' bins':'n/a')+'</div><div class="sub">'+fmt(F.fin)+' t · '+fmt(F.bags)+' bags</div></div>'+
+    var F=estSum(src,null), lastAll=0, filledN=0, allN=0; EST_VARS.forEach(function(c){ lastAll+=lastSeason(c).bins; });
+    h+='<div class="grid g4"><div class="card kpi hero"><div class="lbl">Estimated crop</div><div class="val num">'+(hasData?fmt(F.bins)+' bins':'n/a')+'</div><div class="sub">'+fmt(F.fin)+' tons · '+fmt(F.bags)+' bags</div></div>'+
       '<div class="card kpi"><div class="lbl">Export</div><div class="val num">'+fmt(F.expB)+' bins</div><div class="sub">'+pct(F.expB,F.bins)+'% of bins</div>'+splitBar(F.expB,F.nonB)+'</div>'+
-      '<div class="card kpi"><div class="lbl">Non-export</div><div class="val num">'+fmt(F.nonB)+' bins</div><div class="sub">Juice or canning'+(F.canB?' · '+fmt(F.canB)+' to canning':' · canning 0')+'</div></div>'+
-      '<div class="card kpi"><div class="lbl">Against last season</div><div class="val">'+(hasData&&lastAll?upDown(F.bins,lastAll):'n/a')+'</div><div class="sub">'+fmt(lastAll)+' bins last season (three main varieties)</div></div></div>';
-    h+='<div class="card"><h3>By variety</h3><div class="small mute" style="margin-bottom:6px">'+(locked?'The final reading.':'The working estimate.')+' Tap a variety to open its blocks.</div><div class="tw"><table><thead><tr><th>Variety</th><th class="r">Ha</th><th class="r">Count says (t)</th><th class="r">Final (t)</th><th class="r">t/ha</th><th class="r">Export bins</th><th class="r">Non-export bins</th><th class="r">Total bins</th><th class="r">Last season</th><th class="r">Change</th><th class="r">Picking days</th></tr></thead><tbody>';
+      '<div class="card kpi"><div class="lbl">Juice</div><div class="val num">'+fmt(F.nonB)+' bins</div><div class="sub">'+pct(F.nonB,F.bins)+'% of bins · '+(F.canB?fmt(F.canB)+' of them to canning':'none to canning')+'</div></div>'+
+      '<div class="card kpi"><div class="lbl">Against last season</div><div class="val">'+(hasData&&lastAll?upDown(F.bins,lastAll):'n/a')+'</div><div class="sub">'+fmt(lastAll)+' bins last season</div></div></div>';
+    h+='<div class="card"><h3>By variety</h3><div class="small mute" style="margin-bottom:6px">'+(locked?'The final reading.':'The estimate as it stands now.')+' Tap a variety to open its blocks.</div><div class="tw"><table><thead><tr><th>Variety</th><th class="r">Blocks filled in</th><th class="r">Tons</th><th class="r">Export bins</th><th class="r">Juice bins</th><th class="r">Total bins</th><th class="r">Last season</th><th class="r">Difference</th><th class="r">Picking days</th></tr></thead><tbody>';
     var dsum=0, sWarn=[];
-    EST_VARS.forEach(function(c){ var t=estSum(src,c), l=lastSeason(c), ch=t.bins&&l.bins?(t.bins-l.bins)/l.bins:0, big=Math.abs(ch)>=0.4, days=+(src.vars[c]||{}).days||0; dsum+=days;
-      if (big) sWarn.push('<b>'+esc(vShort(c))+':</b> the estimate is '+upDown(t.bins,l.bins)+' on last season. Check the fruit count before the final reading.');
-      h+='<tr class="click" data-ev="'+c+'"><td><b>'+esc(vShort(c))+'</b></td><td class="r num">'+fmt(t.ha,1)+'</td><td class="r num">'+fmt(t.count,1)+'</td><td class="r num">'+fmt(t.fin,1)+'</td><td class="r num">'+(t.ha?fmt(t.fin/t.ha,1):'')+'</td><td class="r num">'+fmt(t.expB)+'</td><td class="r num">'+fmt(t.nonB)+'</td><td class="r num"><b>'+fmt(t.bins)+'</b></td><td class="r num">'+fmt(l.bins)+'</td><td class="r nowrap"'+(big?' style="color:var(--amber-t);font-weight:700"':'')+'>'+(t.bins?upDown(t.bins,l.bins):'')+'</td><td class="r num">'+(days||'')+'</td></tr>'; });
-    h+='<tr class="tot"><td>Farm</td><td class="r num">'+fmt(F.ha,1)+'</td><td class="r num">'+fmt(F.count,1)+'</td><td class="r num">'+fmt(F.fin,1)+'</td><td class="r num">'+(F.ha?fmt(F.fin/F.ha,1):'')+'</td><td class="r num">'+fmt(F.expB)+'</td><td class="r num">'+fmt(F.nonB)+'</td><td class="r num">'+fmt(F.bins)+'</td><td class="r num">'+fmt(lastAll)+'</td><td class="r nowrap">'+(F.bins?upDown(F.bins,lastAll):'')+'</td><td class="r num">'+dsum+'</td></tr></tbody></table></div>'+
+    EST_VARS.forEach(function(c){ var rs=estRows(src,c), t=estSum(src,c), l=lastSeason(c), ch=t.bins&&l.bins?(t.bins-l.bins)/l.bins:0, big=Math.abs(ch)>=0.4, days=+(src.vars[c]||{}).days||0, nf=rs.filter(estRowFilled).length, adj=rs.filter(function(r){ return estFilled(r.final); }).length;
+      dsum+=days; filledN+=nf; allN+=rs.length;
+      if (big) sWarn.push('<b>'+esc(vShort(c))+':</b> the estimate is '+upDown(t.bins,l.bins)+' on last season. Check the fruit count before the '+(locked?'season starts':'next reading')+'.');
+      h+='<tr class="click" data-ev="'+c+'"><td><b>'+esc(vShort(c))+'</b>'+(adj?' <span class="tag a">'+adj+' block'+(adj>1?'s':'')+' adjusted</span>':'')+'</td><td class="r"'+(nf<rs.length?' style="color:var(--amber-t);font-weight:700"':'')+'>'+nf+' of '+rs.length+'</td><td class="r num">'+fmt(t.fin,1)+'</td><td class="r num">'+fmt(t.expB)+'</td><td class="r num">'+fmt(t.nonB)+'</td><td class="r num"><b>'+fmt(t.bins)+'</b></td><td class="r num">'+fmt(l.bins)+'</td><td class="r nowrap"'+(big?' style="color:var(--amber-t);font-weight:700"':'')+'>'+(t.bins?upDown(t.bins,l.bins):'')+'</td><td class="r num">'+(days||'')+'</td></tr>'; });
+    h+='<tr class="tot"><td>Farm</td><td class="r">'+filledN+' of '+allN+'</td><td class="r num">'+fmt(F.fin,1)+'</td><td class="r num">'+fmt(F.expB)+'</td><td class="r num">'+fmt(F.nonB)+'</td><td class="r num">'+fmt(F.bins)+'</td><td class="r num">'+fmt(lastAll)+'</td><td class="r nowrap">'+(F.bins?upDown(F.bins,lastAll):'')+'</td><td class="r num">'+dsum+'</td></tr></tbody></table></div>'+
       sWarn.map(function(w){ return '<div class="small" style="color:var(--amber-t);margin-top:8px">'+w+'</div>'; }).join('')+'</div>';
     // readings
-    var prev=null;
-    h+='<div class="card"><h3>Readings</h3><div class="small mute" style="margin-bottom:6px">Each saved estimate is kept with its date and who did it. The final reading locks and becomes the line the season is tracked against.</div><div class="tw"><table><thead><tr><th>Reading</th><th>Date</th><th>Estimate by</th>'+EST_VARS.map(function(c){ return '<th class="r">'+esc(vShort(c))+'</th>'; }).join('')+'<th class="r">Total bins</th><th class="r">Export %</th><th class="r">Change</th></tr></thead><tbody>'+
-      EST_READ.map(function(x){ var r=estGet(x[0]); if (!r) return '<tr><td><b>'+x[1]+'</b></td><td colspan="'+(5+EST_VARS.length)+'" class="mute">Not saved yet</td></tr>';
+    var prev=null, nextShown=false;
+    h+='<div class="card"><h3>Readings</h3><div class="small mute" style="margin-bottom:6px">A reading is a saved copy of the estimate on a date. The final reading locks and becomes the line the season is tracked against.</div><div class="tw"><table><thead><tr><th>Reading</th><th>Date</th><th>Estimate by</th>'+EST_VARS.map(function(c){ return '<th class="r">'+esc(vShort(c))+'</th>'; }).join('')+'<th class="r">Total bins</th><th class="r">Export share</th><th class="r">Change</th></tr></thead><tbody>'+
+      EST_READ.map(function(x){ var r=estGet(x[0]);
+        if (!r){ var msg='Not saved yet';
+          if (!nextShown && !locked && hasData && x[0]===next[0]){ nextShown=true; msg+='. The estimate now stands at '+fmt(F.bins)+' bins'+(prev!=null?(Math.round(F.bins)===Math.round(prev)?', the same as the last reading':', '+fmt(Math.abs(F.bins-prev))+(F.bins<prev?' fewer':' more')+' than the last reading'):'')+'.'; }
+          return '<tr><td class="nowrap"><b>'+x[1]+'</b></td><td colspan="'+(5+EST_VARS.length)+'" class="mute">'+msg+'</td></tr>'; }
         var t=estSum(r,null), row='<tr><td class="nowrap"><b>'+x[1]+'</b>'+(x[0]==='final'?' <span class="tag g">Benchmark</span>':'')+'</td><td class="nowrap">'+niceShort(r.date)+' '+r.date.slice(0,4)+'</td><td>'+esc(r.by)+'</td>'+
           EST_VARS.map(function(c){ return '<td class="r num">'+fmt(estSum(r,c).bins)+'</td>'; }).join('')+'<td class="r num"><b>'+fmt(t.bins)+'</b></td><td class="r num">'+pct(t.expB,t.bins)+'%</td><td class="r nowrap">'+
           (prev==null?'<span class="mute">First</span>':(Math.round(t.bins)===Math.round(prev)?'No change':fmt(Math.abs(t.bins-prev))+(t.bins<prev?' fewer':' more')))+'</td></tr>';
         prev=t.bins; return row; }).join('')+'</tbody></table></div></div>';
   }
-  if (!locked) h+='<div class="acts" style="justify-content:flex-end"><button class="btn p" id="eSave"'+(hasData?'':' disabled')+'>Save as a reading…</button></div>';
   el.innerHTML=h;
 
   el.querySelectorAll('#eTab button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-v')===tab); b.onclick=function(){ VIEW.eTab=b.getAttribute('data-v'); route(); }; });
@@ -1225,18 +1258,25 @@ VIEWS.estimate=function(el){
   // the screen is not redrawn while someone is typing, so update the worked-out columns in place
   function setC(id,k,v){ var n=el.querySelector('[data-c="'+id+'|'+k+'"]'); if (n) n.textContent=v; }
   function refresh(){ if (tab==='sum') return; var w=estDraft(), TT=estSum(w,tab);
-    estRows(w,tab).forEach(function(r){ var c=estRow(r,w); setC(r.id,'count',c.count?fmt(c.count,1):''); setC(r.id,'ctha',c.count?fmt(c.ctha,1):''); setC(r.id,'expB',c.fin?fmt(c.expB):''); setC(r.id,'nonB',c.fin?fmt(c.nonB):'');
-      var fi=el.querySelector('input[data-r="'+r.id+'"][data-f="final"]'); if (fi) fi.placeholder=c.count?fmt(c.count,1):''; });
-    setC('T','g',TT.g?fmt(TT.g):''); setC('T','count',fmt(TT.count,1)); setC('T','ctha',TT.ha?fmt(TT.count/TT.ha,1):''); setC('T','fin',fmt(TT.fin,1)); setC('T','exp',TT.fin?pct(TT.expT,TT.fin)+'%':''); setC('T','expB',fmt(TT.expB)); setC('T','nonB',fmt(TT.nonB));
+    estRows(w,tab).forEach(function(r){ var c=estRow(r,w); setC(r.id,'tons',c.fin?fmt(c.fin,1):''); setC(r.id,'count',fmt(c.count,1)); setC(r.id,'expB',c.fin?fmt(c.expB):''); setC(r.id,'nonB',c.fin?fmt(c.nonB):''); });
+    setC('T','exp',TT.fin?pct(TT.expT,TT.fin)+'%':''); setC('T','tons',fmt(TT.fin,1)); setC('T','expB',fmt(TT.expB)); setC('T','nonB',fmt(TT.nonB));
     if ($('eSave')) $('eSave').disabled=!estHasData(w); }
   el.querySelectorAll('input.e').forEach(function(inp){ inp.onchange=function(){ var w=estDraft(), r=w.rows[inp.getAttribute('data-r')]; if (!r) return;
     var f=inp.getAttribute('data-f'), v=num(inp.value); if (f==='exp' && v!=null) v=Math.min(100,v);
+    if (f==='fpt'){ delete r.br; delete r.fr; }
     if (v==null) delete r[f]; else r[f]=v; estSaveWork(w); refresh(); }; });
   el.querySelectorAll('input.v').forEach(function(inp){ inp.onchange=function(){ var w=estDraft(), f=inp.getAttribute('data-vf'), v=num(inp.value);
     if (f==='days') v=Math.max(1,Math.round(v||EST_DAYS[tab])); if (f==='can') v=Math.min(100,v||0);
     if (v==null) delete w.vars[tab][f]; else w.vars[tab][f]=v; estSaveWork(w); }; });
+  el.querySelectorAll('[data-adj]').forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var id=a.getAttribute('data-adj'), w=estDraft(), r=w.rows[id], c=estRow(Object.assign({id:id},r),w);
+    modal('<h2>Adjust '+esc(r.name)+'</h2><p class="small mute">The fruit count works out to <b>'+fmt(c.count,1)+' tons</b>. If you trust another figure more, type it here. The block is then marked as adjusted.</p>'+
+      '<label class="f">Tons to use for '+esc(r.name)+'</label><input type="number" inputmode="decimal" min="0" step="any" id="eaT" value="'+(c.over?r.final:'')+'" placeholder="'+fmt(c.count,1)+'">'+
+      '<div class="acts"><button class="btn" data-a="x">Cancel</button>'+(c.over?'<button class="btn" data-a="clr">Use the fruit count again</button>':'')+'<button class="btn p" data-a="ok">Save</button></div>',
+      { x:closeModal,
+        clr:function(){ var w2=estDraft(); delete w2.rows[id].final; estSaveWork(w2); closeModal(); route(); },
+        ok:function(){ var v=num($('eaT').value), w2=estDraft(); if (v==null) delete w2.rows[id].final; else w2.rows[id].final=v; estSaveWork(w2); closeModal(); route(); } }); }; });
   if ($('eFanus')) $('eFanus').onclick=function(){ var w=estDraft();
-    for (var id in EST_FANUS){ var f=EST_FANUS[id], r=w.rows[id]; if (!r) continue; r.br=f[0]; r.fr=f[1]; r.g=f[2]; r.exp=f[3]; }
+    for (var id in EST_FANUS){ var f=EST_FANUS[id], r=w.rows[id]; if (!r) continue; delete r.br; delete r.fr; r.fpt=f[0]*f[1]; r.g=f[2]; r.exp=f[3]; }
     estSaveWork(w); Store.log(ME.name,'Harvest estimate: filled in from Fanus\'s 2027 spreadsheet'); toast('Spreadsheet figures filled in'); route(); };
   if ($('eUnlock')) $('eUnlock').onclick=function(){ if (!confirm('Unlock the final reading? It is removed as the benchmark until you save a final reading again. The first and second readings stay.')) return;
     var w=estDraft(); w.rows=JSON.parse(JSON.stringify(fin.rows)); w.vars=JSON.parse(JSON.stringify(fin.vars)); estSaveWork(w);
@@ -1255,7 +1295,7 @@ function estSaveModal(){
         if (estGet(k) && !confirm('Replace the '+lab.toLowerCase()+' saved on '+niceShort(estGet(k).date)+'?')) return;
         if (k==='final' && !confirm('Save the final reading? It locks the estimate and becomes the line the season is tracked against.')) return;
         var snap={id:S().season+'|'+k, season:S().season, kind:k, label:lab, date:date, by:by, savedBy:ME.name, at:Date.now(), kgE:kgE(), kgJ:kgJ(), bpb:S().bagsPerBin, rows:{}, vars:JSON.parse(JSON.stringify(w.vars))};
-        estRows(w).forEach(function(r){ var c=estRow(r,w), x=Object.assign({}, r); delete x.id; x.trees=c.trees; x.ha=c.ha; snap.rows[r.id]=x; });
+        estRows(w).forEach(function(r){ var c=estRow(r,w), x=Object.assign({}, r); delete x.id; x.trees=c.trees; x.ha=c.ha; x.fpt=c.fpt; delete x.br; delete x.fr; snap.rows[r.id]=x; });
         Store.put('estimates', snap); Store.log(ME.name,'Harvest estimate: '+lab.toLowerCase()+' saved ('+fmt(estSum(snap,null).bins)+' bins, estimate by '+by+', '+niceShort(date)+')');
         closeModal(); VIEW.eTab='sum'; toast(lab+' saved'); route(); } });
   function note(){ $('erN').textContent = $('erK').value==='final' ? 'The final reading locks the estimate. An admin or office user can unlock it later.' : ''; }
