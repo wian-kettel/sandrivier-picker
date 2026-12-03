@@ -1230,14 +1230,14 @@ VIEWS.estimate=function(el){
   h+='</div>'+(locked?'':'<button class="btn p" id="eSave"'+(hasData?'':' disabled')+'>Save '+next[1].toLowerCase()+'</button>')+'</div>';
   if (Store.denied('estimates')) h+='<div class="note">The estimate cannot be saved yet. The Firebase rules need the update that came with version 1.7. Ask Wian to paste the new rules.</div>';
   if (locked) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">The <b>final reading</b> was saved on '+niceShort(fin.date)+' by '+esc(fin.by)+' and is locked. The season is tracked against it.</span><button class="btn sm" id="eUnlock">Unlock to change</button></div>';
-  else if (!hasData) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px"><b>No estimate yet.</b> Open each variety and type the fruit per tree, fruit weight and export % for its blocks. Or start from the figures in Fanus\'s 2027 spreadsheet.</span><button class="btn sm" id="eFanus">Use the spreadsheet figures</button></div>';
+  else if (!hasData) h+='<div class="note b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px"><b>No estimate yet.</b> Open each variety and enter the fruit per tree, fruit weight and export % for its blocks. Or start from the figures in Fanus\'s 2027 spreadsheet.</span><button class="btn sm" id="eFanus">Use the spreadsheet figures</button></div>';
   h+='<div class="etabs" id="eTab" role="tablist">'+EST_VARS.map(function(c){ var ok=estVarFilled(src,c); return '<button data-v="'+c+'" role="tab">'+esc(vShort(c))+(ok?'<span class="etick" aria-label="filled in">✓</span>':'')+'</button>'; }).join('')+'<button data-v="sum" role="tab" class="esum">Summary</button></div>';
 
   if (tab!=='sum'){
     var rows=estRows(src,tab), T=estSum(src,tab), L=lastSeason(tab), lastKg=T.trees?L.tons*1000/T.trees:0, warns=[], vr=src.vars[tab]||{};
-    var entry='<div class="card"><h3>Fruit count per block</h3><div class="small mute" style="margin-bottom:12px">Type the three figures for each block. The tons and bins are worked out for you.</div>';
+    var entry='<div class="card"><h3>Fruit count per block</h3><div class="small mute" style="margin-bottom:12px">Enter the three figures for each block. The tons and bins are calculated for you.</div>';
     if (!PHONE) entry+='<table class="est2"><colgroup><col><col class="ci"><col class="ci"><col class="ci"><col class="ct"><col class="co"><col class="co"><col class="co"></colgroup><thead>'+
-      '<tr class="grp"><th></th><th colspan="3"><span class="gin">You type</span></th><th colspan="4" class="out"><span class="gout">Worked out</span></th></tr>'+
+      '<tr class="grp"><th></th><th colspan="3"><span class="gin">Enter data</span></th><th colspan="4" class="out"><span class="gout">Calculated</span></th></tr>'+
       '<tr><th class="l">Block</th><th>Fruit per tree</th><th>Fruit weight (g)</th><th>Export %</th><th class="out">Tons</th><th class="out">Tons per ha</th><th class="out">Export bins</th><th class="out">Juice bins</th></tr></thead><tbody>';
     rows.forEach(function(r){ var c=estRow(r,src), kg=c.fpt*(+r.g||0)/1000, odd=lastKg && kg && (kg>lastKg*1.4 || kg<lastKg*0.5);
       if (odd) warns.push('<b>'+esc(r.name)+':</b> the fruit count gives '+fmt(kg)+' kg per tree. Last season '+esc(vShort(tab))+' averaged '+fmt(lastKg)+' kg per tree.'+(c.over?' The tons were adjusted to '+fmt(c.fin,1)+'.':''));
@@ -1263,7 +1263,7 @@ VIEWS.estimate=function(el){
       ? '<div class="ecmp"><div><div class="small mute">'+lab+'</div><b class="big">'+a+'</b> <span class="small mute">was '+b+'</span></div>'+(df?'<span class="echip'+(warn?' w':'')+'">'+df+'</span>':'')+'</div>'
       : '<tr><td class="l">'+lab+'</td><td class="num"><b>'+a+'</b></td><td class="num mute">'+b+'</td><td>'+(df?'<span class="echip'+(warn?' w':'')+'">'+df+'</span>':'')+'</td></tr>'; }
     var gd=lg&&T.g?Math.round((T.g-lg)/lg*100):0;
-    var check='<div class="card"><h3>Check against last season</h3><div class="small mute" style="margin-bottom:10px">Nothing to type. Last season comes from the whiteboard bins and the pack-out reports.</div>'+
+    var check='<div class="card"><h3>Check against last season</h3><div class="small mute" style="margin-bottom:10px">Nothing to enter. Last season comes from the whiteboard bins and the pack-out reports.</div>'+
       (T.bins ? (PHONE?'':'<table class="ecmp-t"><thead><tr><th class="l"></th><th>Estimate</th><th>Last season</th><th class="l">Difference</th></tr></thead><tbody>')+
         cmpRow('Total bins', fmt(T.bins), fmt(L.bins), upDown(T.bins,L.bins), Math.abs(T.bins-L.bins)/L.bins>=0.4)+
         cmpRow('Kg per tree', fmt(estKg), fmt(lastKg), upDown(Math.round(estKg),Math.round(lastKg)), false)+
@@ -1329,7 +1329,7 @@ VIEWS.estimate=function(el){
     if (f==='days') v=Math.max(1,Math.round(v||EST_DAYS[tab])); if (f==='can') v=Math.min(100,v||0);
     if (v==null) delete w.vars[tab][f]; else w.vars[tab][f]=v; estSaveWork(w); }; });
   el.querySelectorAll('[data-adj]').forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var id=a.getAttribute('data-adj'), w=estDraft(), r=w.rows[id], c=estRow(Object.assign({id:id},r),w);
-    modal('<h2>Adjust '+esc(r.name)+'</h2><p class="small mute">The fruit count works out to <b>'+fmt(c.count,1)+' tons</b>. If you trust another figure more, type it here. The block is then marked as adjusted.</p>'+
+    modal('<h2>Adjust '+esc(r.name)+'</h2><p class="small mute">The fruit count is calculated at <b>'+fmt(c.count,1)+' tons</b>. If you trust another figure more, enter it here. The block is then marked as adjusted.</p>'+
       '<label class="f">Tons to use for '+esc(r.name)+'</label><input type="number" inputmode="decimal" min="0" step="any" id="eaT" value="'+(c.over?r.final:'')+'" placeholder="'+fmt(c.count,1)+'">'+
       '<div class="acts"><button class="btn" data-a="x">Cancel</button>'+(c.over?'<button class="btn" data-a="clr">Use the fruit count again</button>':'')+'<button class="btn p" data-a="ok">Save</button></div>',
       { x:closeModal,
