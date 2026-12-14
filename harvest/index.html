@@ -202,6 +202,27 @@ label.f{display:block;font-size:13px;font-weight:620;color:var(--mute);margin:10
 .barw{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
 .barw i{display:block;height:100%;background:var(--green)}
 
+/* pressure readings */
+.prlay{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media (min-width:1000px){.prlay{grid-template-columns:minmax(0,1fr) 320px}}
+.prrow{display:grid;grid-template-columns:22px 1fr 40px 1fr 1fr;gap:6px;align-items:center;margin-top:6px}
+.prrow input{text-align:right;min-height:44px;padding:8px}
+.prrow input.hi{border-color:#e0b25a;background:var(--amber-s)}.prrow input.lo{border-color:#e6a8a1;background:var(--red-s)}
+.prrow .c{font-size:13px;color:var(--mute);text-align:center}
+.prrow.prh{font-size:12px;font-weight:650;color:var(--mute)}.prrow.prh .c{font-size:12px}
+.prrow.num span{text-align:right;padding-right:8px}.prrow.num span.c{text-align:center;padding:0}
+.prsum{background:var(--green-d);color:#fff;border-radius:12px;padding:14px;margin-top:14px}
+.prsum .l{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;opacity:.8}
+.prsum .big{font-size:38px;font-weight:780;line-height:1.1;margin-top:4px}
+.prsum .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.prsum .pg div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}.prsum .pg b{display:block;font-size:20px}.prsum .pg span{font-size:12px;opacity:.8}
+.prok{background:var(--green-s);color:var(--green-d);border-radius:10px;padding:8px 12px;font-weight:650;font-size:14px;margin-top:8px}
+.prbar{position:relative;height:14px;border-radius:7px;background:var(--soft);margin-top:16px}
+.prbar i{position:absolute;top:0;bottom:0;background:#b9d6c0;border-radius:3px}
+.prbar b{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.prbarl{position:relative;height:36px;font-size:12px;color:var(--mute);margin-top:6px}.prbarl span{position:absolute;white-space:nowrap}
+.wa{background:#e3f3d8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line;margin-top:12px;user-select:text;-webkit-user-select:text}
+.modal a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* chart */
 .chart svg{width:100%;height:auto;display:block;max-width:820px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
@@ -421,7 +442,7 @@ var FIREBASE_CONFIG = window.HT_CONFIG || null;
 var EMU = /[?&]emu=1/.test(location.search);
 var TEST = /[?&]test=1/.test(location.search);
 var ADMIN_EMAIL = 'wian@kettel.co.za';
-var APP_VERSION = '1.9.2';
+var APP_VERSION = '1.10.0';
 var HIST = {"2025":[["2025-01-20","EBC",55,30],["2025-01-21","EBC",59,30],["2025-01-22","EBC",59,30],["2025-01-23","EBC",53,32],["2025-01-24","EBC",40,25],["2025-01-27","EBC",0,27],["2025-01-28","EBC",0,21],["2025-01-29","EBC",0,13],["2025-02-06","PTR",30,17],["2025-02-07","PTR",30,21],["2025-02-10","PTR",30,24],["2025-02-11","PTR",39,39],["2025-02-12","PTR",49,53],["2025-02-13","PTR",39,53],["2025-02-14","PTR",51,56],["2025-02-17","PTR",35,30],["2025-02-18","PTR",57,39],["2025-02-19","PTR",47,63],["2025-02-20","PTR",49,37],["2025-02-21","PTR",37,45],["2025-02-24","PTR",43,58],["2025-02-25","PTR",10,31],["2025-03-11","FRL",55,8],["2025-03-12","FRL",59,9],["2025-03-13","FRL",69,14],["2025-03-14","FRL",56,5],["2025-03-17","FRL",77,14],["2025-03-18","FRL",36,9],["2025-01-20","RSM",7,1],["2025-01-21","RSM",9,2],["2025-01-22","RSM",7,2],["2025-01-23","RSM",0,5],["2025-01-26","CLP",4,2],["2025-01-27","CLP",0,8],["2025-01-28","CLP",0,3]],"2026":[["2026-01-07","EBC",30,13],["2026-01-08","EBC",19,16],["2026-01-09","EBC",8,5],["2026-01-14","EBC",23,16],["2026-01-15","EBC",22,17],["2026-01-18","EBC",20,14],["2026-01-19","EBC",21,28],["2026-01-20","EBC",17,18],["2026-01-21","EBC",0,29],["2026-01-22","EBC",2,33],["2026-01-23","EBC",0,0],["2026-01-24","EBC",2,38],["2026-01-27","EBC",5,45],["2026-01-28","EBC",0,8],["2026-02-16","PTR",34,31],["2026-02-17","PTR",55,45],["2026-02-18","PTR",52,50],["2026-02-19","PTR",57,54],["2026-02-20","PTR",54,54],["2026-02-21","PTR",24,21],["2026-02-23","PTR",40,45],["2026-02-24","PTR",36,57],["2026-02-25","PTR",40,51],["2026-02-26","PTR",0,124],["2026-02-27","PTR",0,85],["2026-03-02","PTR",0,79],["2026-03-03","PTR",0,88],["2026-03-04","PTR",0,70],["2026-03-05","PTR",0,102],["2026-03-06","PTR",0,28],["2026-03-09","FRL",94,11],["2026-03-10","FRL",94,15],["2026-03-11","FRL",82,20],["2026-03-12","FRL",80,20],["2026-03-13","FRL",70,21],["2026-03-16","FRL",70,15],["2026-03-17","FRL",35,22],["2026-01-20","RSM",0,18],["2026-01-21","RSM",0,25],["2026-01-22","RSM",0,9],["2026-01-20","CLP",0,6],["2026-01-21","CLP",0,9],["2026-01-22","CLP",0,2]]};   // whiteboard bins: [date, variety, export, juice]; juice includes canning (2025)
 
 var VARIETIES = [
@@ -463,7 +484,7 @@ function TODAY(){ return ymd(NOW()); }
    ===================================================================== */
 var Store = (function(){
   var queued=false, fb=null, db=null, mem={}, ready={}, denied={}, subs=[], listeners=[], pending=0, failed=0, lastErr='';
-  var COLS=['settings','workers','bands','blocks','bloom','teamDays','pickerDays','bins','loans','attendance','paidWeeks','audit','users','dayFlags','devices','estimates'];
+  var COLS=['settings','workers','bands','blocks','bloom','teamDays','pickerDays','bins','loans','attendance','paidWeeks','audit','users','dayFlags','devices','estimates','pressures'];
   COLS.forEach(function(c){ mem[c]={}; });
   function clean(o){ var x={}; for (var k in o) if (k!=='id' && o[k]!==undefined) x[k]=o[k]; return x; }
   function notify(col){ listeners.forEach(function(f){ f(col); }); }
@@ -482,7 +503,7 @@ var Store = (function(){
       if (!snap.metadata.fromCache || !navigator.onLine) ready[col]=true;
       notify(col);
     }, function(e){ console.warn('listen '+col, e.code); lastErr=e.code||'';
-      if (col==='devices' || col==='estimates'){ ready[col]=true; if (e.code==='permission-denied') denied[col]=true; }   // extras: never hold up the app for them
+      if (col==='devices' || col==='estimates' || col==='pressures'){ ready[col]=true; if (e.code==='permission-denied') denied[col]=true; }   // extras: never hold up the app for them
       // access can arrive a moment after sign-in: try again a few times
       if (tries<5) setTimeout(function(){ if (subs.indexOf(u)>=0){ subs.splice(subs.indexOf(u),1); subscribe(col,q,tries+1); } }, 1500*(tries+1));
       else { ready[col]=true; notify(col); } });
@@ -509,7 +530,7 @@ var Store = (function(){
       }
       subscribe('teamDays', query(collection(db,'teamDays'), where('date','>=',from)));
       subscribe('pickerDays', query(collection(db,'pickerDays'), where('date','>=',from)));
-      ['bloom','bins','loans','attendance','paidWeeks','dayFlags','devices','estimates'].forEach(function(c){ subscribe(c, collection(db,c)); });
+      ['bloom','bins','loans','attendance','paidWeeks','dayFlags','devices','estimates','pressures'].forEach(function(c){ subscribe(c, collection(db,c)); });
       subscribe('audit', query(collection(db,'audit'), orderBy('t','desc'), limit(150)));
       if (role==='admin') subscribe('users', collection(db,'users'));
     },
@@ -765,14 +786,14 @@ $('modal').onclick=function(e){ var b=e.target.closest('[data-a]'); if (!b) retu
 /* =====================================================================
    Router + tabs
    ===================================================================== */
-var TABS=[['today','Today'],['pickers','Pickers'],['bins','Bins'],['pay','Pay'],['season','Season'],['estimate','Estimate'],['orchards','Orchards'],['settings','Settings']];
+var TABS=[['today','Today'],['pickers','Pickers'],['bins','Bins'],['pay','Pay'],['season','Season'],['estimate','Estimate'],['pressure','Pressure'],['orchards','Orchards'],['settings','Settings']];
 var VIEW={};    // per-view state
 function go(t){ location.hash='#'+t; }
 function route(){
   if (!ME || (ME.role!=='office' && ME.role!=='admin') || $('scan').classList.contains('on') || !S()) return;
   var t=(location.hash||'#today').slice(1).split('/')[0]; if (!VIEWS[t]) t='today';
   $('tabs').innerHTML=TABS.map(function(x){ return '<button class="tab'+(x[0]===t?' on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'; }).join('');
-  var more=['season','estimate','orchards','settings'].indexOf(t)>=0;
+  var more=['season','estimate','pressure','orchards','settings'].indexOf(t)>=0;
   $('bnav').innerHTML=[['today','Today'],['pickers','Pickers'],['bins','Bins'],['pay','Pay']].map(function(x){ return '<button class="'+(x[0]===t?'on':'')+'" data-t="'+x[0]+'">'+ICON[x[0]]+x[1]+'</button>'; }).join('')+
     '<button class="'+(more?'on':'')+'" data-more="1">'+ICON.more+(more?TABS.filter(function(x){return x[0]===t;})[0][1]:'More')+'</button>';
   syncPill();
@@ -788,12 +809,13 @@ var ICON={
   more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>',
   season:'<svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>',
   estimate:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg>',
+  pressure:'<svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.3"/></svg>',
   orchards:'<svg viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.5-6-5.5S8.5 3 12 3s6 3.5 6 6.5S16 15 12 15z"/></svg>',
   settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 $('bnav').onclick=function(e){ var b=e.target.closest('button'); if (!b) return;
   if (b.getAttribute('data-t')){ go(b.getAttribute('data-t')); window.scrollTo(0,0); return; }
-  modal('<h2>More</h2><div class="morelist">'+[['season','Season'],['estimate','Estimate'],['orchards','Orchards'],['settings','Settings']].map(function(x){ return '<button data-a="go" data-go="'+x[0]+'">'+ICON[x[0]]+x[1]+'</button>'; }).join('')+'</div>',
+  modal('<h2>More</h2><div class="morelist">'+[['season','Season'],['estimate','Estimate'],['pressure','Pressure'],['orchards','Orchards'],['settings','Settings']].map(function(x){ return '<button data-a="go" data-go="'+x[0]+'">'+ICON[x[0]]+x[1]+'</button>'; }).join('')+'</div>',
     { go:function(btn){ closeModal(); go(btn.getAttribute('data-go')); window.scrollTo(0,0); } }); };
 window.addEventListener('hashchange', route);
 // redraw after data changes, but never while someone is typing in a box or a dialog is open
@@ -1139,6 +1161,7 @@ VIEWS.season=function(el){
       (n? 'After '+n+' picking day'+(n>1?'s':'')+'. Last season at day '+n+': '+fmt(lastSame)+(diff!=null?' <span class="tag '+(diff>=0?'g':'r')+'">'+(diff>=0?'+':'')+diff+'%</span>':'') : 'Not started. Last season: '+fmt(lastTot)+' bins in '+last.length+' days')+'</div></div>';
   });
   h+='</div>';
+  h+=prSeasonCard();
   h+=estTrackCard(v);
   var ser=years.slice(-3).map(function(y){ return {name:y===st.season?st.seasonLabel+' (this season)':'Harvest '+y, color:colors[y]||'#9aa39d', pts:series(seasons[y],v,f), dash:y!==st.season, w:y===st.season?3.5:2}; });
   var maxDay=Math.max.apply(null,ser.map(function(s){return s.pts.length;}).concat([1]));
@@ -1386,6 +1409,286 @@ function estTrackCard(v){
   return h;
 }
 
+/* ---------------- PRESSURE (drukke) ---------------- */
+// Picking window per variety in kg, from the list on the office wall: [maximum, minimum]. Editable in Settings.
+var PR_DEF={EBC:[10,7.2],PTR:[8,5],FRL:[6.8,4.6]};
+// carton count by fruit size: [count, from mm, weight g]. A size on the boundary counts as the bigger fruit (OPEN: Fanus to confirm).
+var PR_COUNTS=[[38,78,329],[45,77,278],[48,76,260],[52,74,240],[60,71,208],[70,68,179],[80,64,156],[90,63,139],[96,60,130],[112,57,112],[120,55,104]];
+var PR_COL=['#2c5d8a','#b7791f','#6b3fa0','#0f766e'];
+function prRange(c){ var p=((S()||{}).pressure||{})[c]; return p && p.length===2 && +p[0]>+p[1] ? [+p[0],+p[1]] : PR_DEF[c]; }
+function prCount(mm){ if (!(mm>0)) return null; for (var i=0;i<PR_COUNTS.length;i++) if (mm>=PR_COUNTS[i][1]) return PR_COUNTS[i][0]; return null; }
+function prNum(v){ var s=String(v==null?'':v).trim().replace(',','.'); if (!s) return null; var n=parseFloat(s); return isFinite(n)?n:null; }
+function prF(n){ return (Math.round(n*10)/10).toFixed(1); }
+function prS(n){ return String(Math.round(n*10)/10); }
+function prDays(a,b){ return Math.round((parseYmd(b)-parseYmd(a))/86400000); }
+function prMean(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; }
+// blocks that get pressure readings: the main varieties only (no cross-pollinators); Blok 8 as 8a and 8b, as in the estimate
+function prBlocks(){ var a=[]; Store.all('blocks').sort(function(x,y){return +x.id-+y.id;}).forEach(function(b){ if (EST_VARS.indexOf(b.variety)<0) return; var parts=EST_PARTS[b.id];
+    if (parts) Object.keys(parts).forEach(function(id){ a.push({key:id,block:b.id,name:b.name+id.slice(b.id.length),variety:b.variety}); });
+    else a.push({key:b.id,block:b.id,name:b.name,variety:b.variety}); }); return a; }
+function prAll(season){ season=season||S().season; return Store.where('pressures',function(r){ return r.season===season; }).sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0); }); }
+function prStatus(avg,code){ var g=prRange(code); return avg>g[0]?{k:'hard',t:'Not ready',c:'a'}:avg<g[1]?{k:'soft',t:'Too soft',c:'r'}:{k:'ok',t:'Ready to pick',c:'g'}; }
+function prTag(avg,code){ var s=prStatus(avg,code); return '<span class="tag '+s.c+'">'+s.t+'</span>'; }
+// one sample: fruit = [{s: size mm, a: side 1 kg, b: side 2 kg}]
+function prCalc(fruit){ var ps=[], ss=[], fa=[];
+  fruit.forEach(function(f){ var v=[f.a,f.b].filter(function(x){ return x!=null; }); if (v.length){ ps=ps.concat(v); fa.push(prMean(v)); } if (f.s!=null) ss.push(f.s); });
+  if (!ps.length) return null;
+  return {avg:prMean(ps), lo:Math.min.apply(null,ps), hi:Math.max.apply(null,ps), n:fa.length, size:ss.length?prMean(ss):null, fa:fa, ss:ss}; }
+// where a block stands: its latest reading and how fast it is softening (the farm's own readings; the consultant's only if there are no others)
+function prState(list){ var farm=list.filter(function(r){ return !r.ext; }), use=farm.length?farm:list; if (!use.length) return null;
+  var last=use[use.length-1], g=prRange(last.variety), rate=null;
+  var pts=use.filter(function(r){ return prDays(r.date,last.date)<=21; }).map(function(r){ return [prDays(use[0].date,r.date), r.avg]; });
+  if (pts.length>=2 && pts[pts.length-1][0]>pts[0][0]){ var mx=prMean(pts.map(function(p){return p[0];})), my=prMean(pts.map(function(p){return p[1];})), sxy=0, sxx=0;
+    pts.forEach(function(p){ sxy+=(p[0]-mx)*(p[1]-my); sxx+=(p[0]-mx)*(p[0]-mx); }); rate=sxx?-sxy/sxx:null; }
+  var st={last:last, rate:rate, status:prStatus(last.avg,last.variety), n:use.length};
+  if (rate>0.005){ if (last.avg>g[0]) st.toMax=Math.max(1,Math.ceil((last.avg-g[0])/rate)); if (last.avg>=g[1]) st.minDate=addDays(last.date, Math.floor((last.avg-g[1])/rate)); }
+  return st; }
+function prStateText(st){ var r=st.last, g=prRange(r.variety), k=st.status.k, t='';
+  if (k==='hard') t=prF(r.avg-g[0])+' kg above the maximum of '+prF(g[0])+' kg. ';
+  if (k==='soft') t=prF(g[1]-r.avg)+' kg below the minimum of '+prF(g[1])+' kg. The packhouse may block this fruit. ';
+  if (st.rate==null) return t+'A second reading will show how fast it is softening.';
+  if (!(st.rate>0.005)) return t+'Not softening between the last readings.';
+  t+='Softening by '+(Math.round(st.rate*100)/100)+' kg a day';
+  if (k==='hard') return t+', so about '+st.toMax+' day'+(st.toMax>1?'s':'')+' to go.';
+  if (k==='ok' && st.minDate) return t+'. At this rate it reaches the minimum around '+niceShort(st.minDate)+'.';
+  return t+'.'; }
+
+function prChart(code, rs, prev){
+  var g=prRange(code), NARROW=window.innerWidth<640, W=NARROW?380:760, H=NARROW?290:310, L=32, Rr=NARROW?40:48, T=14, B=30;
+  var order=prBlocks().map(function(b){ return b.key; }), keys=[];
+  rs.forEach(function(r){ if (keys.indexOf(r.key)<0) keys.push(r.key); }); keys.sort(function(a,b){ return order.indexOf(a)-order.indexOf(b); });
+  var d0=rs[0].date, dl=rs[rs.length-1].date, today=TODAY(), states={};
+  keys.forEach(function(k){ states[k]=prState(rs.filter(function(r){ return r.key===k; })); });
+  var proj=keys.some(function(k){ return states[k].rate>0.005; });
+  var end=(today>dl && prDays(dl,today)<=14)?today:dl, dmax=addDays(end, proj?6:1), span=Math.max(prDays(d0,dmax),4);
+  var old=(prev||[]).map(function(r){ return {key:r.key, avg:r.avg, date:(+r.date.slice(0,4)+1)+r.date.slice(4)}; }).filter(function(r){ return r.date>=d0 && r.date<=dmax; });
+  var vals=rs.map(function(r){ return r.avg; }).concat(g).concat(old.map(function(r){ return r.avg; }));
+  var ymin=Math.floor(Math.min.apply(null,vals)-0.4), ymax=Math.ceil(Math.max.apply(null,vals)+0.3);
+  function Xn(n){ return L+n/span*(W-L-Rr); } function X(d){ return Xn(prDays(d0,d)); } function Y(v){ return T+(ymax-v)/(ymax-ymin)*(H-T-B); }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Average pressure per block over time against the picking range of '+prF(g[0])+' to '+prF(g[1])+' kg">';
+  s+='<rect x="'+L+'" y="'+Y(g[0])+'" width="'+(W-L-Rr)+'" height="'+(Y(g[1])-Y(g[0]))+'" fill="#d5e6d9"/>';
+  for (var v=ymin; v<=ymax; v+=(ymax-ymin>8?2:1)) s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3e0d8"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="13" fill="#5b625d" text-anchor="end">'+v+'</text>';
+  s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(g[0])+'" y2="'+Y(g[0])+'" stroke="#2f6b45" stroke-width="1.5"/><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(g[1])+'" y2="'+Y(g[1])+'" stroke="#b42318" stroke-width="1.5"/>';
+  s+='<text x="'+(L+6)+'" y="'+(Y(g[0])+15)+'" font-size="12" font-weight="650" fill="#2f6b45">'+(NARROW?'Max '+prF(g[0]):'Maximum '+prF(g[0])+': start picking')+'</text>';
+  s+='<text x="'+(L+6)+'" y="'+(Y(g[1])-6)+'" font-size="12" font-weight="650" fill="#b42318">'+(NARROW?'Min '+prF(g[1]):'Minimum '+prF(g[1])+': packhouse may block below this')+'</text>';
+  if (today>=d0 && today<=dmax && today!==dl) s+='<line x1="'+X(today)+'" x2="'+X(today)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#5b625d" stroke-dasharray="3 4"/><text x="'+(X(today)+5)+'" y="'+(T+11)+'" font-size="12" fill="#5b625d">Today</text>';
+  // last season, moved one year on
+  var oldKeys=[]; old.forEach(function(r){ if (oldKeys.indexOf(r.key)<0) oldKeys.push(r.key); });
+  oldKeys.forEach(function(k){ var p=old.filter(function(r){ return r.key===k; });
+    s+='<polyline fill="none" stroke="#9aa39d" stroke-width="1.5" stroke-dasharray="2 4" points="'+p.map(function(r){ return X(r.date).toFixed(1)+','+Y(r.avg).toFixed(1); }).join(' ')+'"/>'; });
+  keys.forEach(function(k,i){ var col=PR_COL[i%PR_COL.length], mine=rs.filter(function(r){ return r.key===k; }), st=states[k];
+    var line=mine.filter(function(r){ return !r.ext; }); if (!line.length) line=mine;
+    if (line.length>1) s+='<polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" points="'+line.map(function(r){ return X(r.date).toFixed(1)+','+Y(r.avg).toFixed(1); }).join(' ')+'"/>';
+    if (st.rate>0.005){ var days=prDays(st.last.date,dmax), y2=st.last.avg-st.rate*days; if (y2<ymin){ days=(st.last.avg-ymin)/st.rate; y2=ymin; }
+      s+='<line x1="'+X(st.last.date)+'" y1="'+Y(st.last.avg)+'" x2="'+Xn(prDays(d0,st.last.date)+days)+'" y2="'+Y(y2)+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="5 5"/>'; }
+    mine.forEach(function(r){ var cx=X(r.date), cy=Y(r.avg);
+      s+= r.ext ? '<rect x="'+(cx-4.5)+'" y="'+(cy-4.5)+'" width="9" height="9" fill="#1c2420" transform="rotate(45 '+cx+' '+cy+')"/>' : '<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="'+col+'"/>'; });
+    s+='<text x="'+(X(st.last.date)+7)+'" y="'+(Y(st.last.avg)-7)+'" font-size="12" font-weight="700" fill="'+col+'">'+prF(st.last.avg)+'</text>'; });
+  var dates=[]; rs.forEach(function(r){ if (dates.indexOf(r.date)<0) dates.push(r.date); });
+  var step=Math.ceil(dates.length/(NARROW?4:7)), lastX=-99;
+  dates.forEach(function(d,i){ if (i%step || X(d)-lastX<52) return; lastX=X(d); s+='<text x="'+lastX+'" y="'+(H-9)+'" font-size="12" fill="#5b625d" text-anchor="middle">'+niceShort(d)+'</text>'; });
+  if (X(dmax)-lastX>70) s+='<text x="'+X(dmax)+'" y="'+(H-9)+'" font-size="12" fill="#5b625d" text-anchor="end">'+niceShort(dmax)+'</text>';
+  s+='</svg><div class="legend">'+keys.map(function(k,i){ return '<span><i style="background:'+PR_COL[i%PR_COL.length]+'"></i>'+esc(states[k].last.name)+'</span>'; }).join('')+
+    (rs.some(function(r){ return r.ext; })?'<span><i style="background:#1c2420;width:8px;height:8px;border-radius:0;transform:rotate(45deg)"></i>Consultant</span>':'')+
+    '<span><i style="background:#d5e6d9;height:10px"></i>Picking range</span>'+(old.length?'<span><i style="background:#9aa39d"></i>Last season</span>':'')+'</div>'+
+    (proj?'<div class="small mute" style="margin-top:6px">Dotted lines show where each block is heading if it keeps softening at the same rate.</div>':'');
+  return s;
+}
+
+VIEWS.pressure=function(el){
+  var st=S(), all=prAll(), PHONE=window.innerWidth<640, bl=prBlocks();
+  var tab=VIEW.prTab||(all.length?all[all.length-1].variety:EST_VARS[0]), g=prRange(tab);
+  var rs=all.filter(function(r){ return r.variety===tab; }), blocks=bl.filter(function(b){ return b.variety===tab; });
+  var h='<div class="ehead"><div><h2>Pressure readings '+esc(st.seasonLabel)+'</h2><div class="small mute" style="margin-top:4px">Pick when a block\'s average pressure is between the maximum and the minimum.</div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+(all.length?'<button class="btn" id="prShare">Share on WhatsApp</button>':'')+'<button class="btn p" id="prAdd">Add reading</button></div></div>';
+  if (Store.denied('pressures')) h+='<div class="note">Pressure readings cannot be saved yet. The Firebase rules need the update that came with version 1.10. Ask Wian to paste the new rules.</div>';
+  h+='<div class="etabs" id="prTab" role="tablist">'+EST_VARS.map(function(c){ var n=all.filter(function(r){ return r.variety===c; }).length; return '<button data-v="'+c+'" role="tab">'+esc(vShort(c))+(n?' <span class="tag">'+n+'</span>':'')+'</button>'; }).join('')+'</div>';
+  if (!rs.length) h+='<div class="card empty-card"><b>No readings for '+esc(vShort(tab))+' yet this season.</b><div class="mute" style="margin:6px 0 12px">Picking range: '+prF(g[0])+' to '+prF(g[1])+' kg.</div><button class="btn p" id="prAdd2">Add the first reading</button></div>';
+  else {
+    var prev=prAll(String(+st.season-1)).filter(function(r){ return r.variety===tab; });
+    var cards='', none=[];
+    blocks.forEach(function(b){ var s=prState(rs.filter(function(r){ return r.key===b.key; })); if (!s){ none.push(b.name); return; }
+      cards+='<div class="card click" data-pr="'+s.last.id+'"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;flex:1">'+esc(b.name)+'</h3>'+prTag(s.last.avg,tab)+'</div>'+
+        '<div class="num" style="font-size:34px;font-weight:780;line-height:1.1;margin-top:8px">'+prF(s.last.avg)+' kg</div><div class="small mute" style="margin-top:2px">'+niceShort(s.last.date)+(s.last.ext?', '+esc(s.last.by):'')+'</div>'+
+        '<div class="small" style="margin-top:6px">'+prStateText(s)+'</div></div>'; });
+    if (none.length) cards+='<div class="small mute" style="margin-bottom:10px">No readings yet: '+esc(none.join(', '))+'.</div>';
+    cards+='<div class="small mute">Dates are estimates. They need at least two readings and assume a steady drop.</div>';
+    h+='<div class="prlay"><div class="card chart"><h3>Average pressure, kg</h3>'+prChart(tab,rs,prev)+'</div><div>'+cards+'</div></div>';
+    var list=rs.slice().reverse();
+    h+='<div class="card"><h3>Readings</h3>';
+    if (PHONE) h+=list.map(function(r){ return '<div class="list-row click" data-pr="'+r.id+'" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>'+niceShort(r.date)+' · '+esc(r.name)+'</b><div class="small mute">'+esc(r.by)+(r.n?' · '+r.n+' fruit':'')+(r.lo!=null?' · '+prF(r.lo)+' to '+prF(r.hi):'')+(r.size?' · '+prS(r.size)+' mm':'')+(r.brix!=null?' · Brix '+prS(r.brix):'')+'</div></div><div style="text-align:right"><b class="num">'+prF(r.avg)+' kg</b><div>'+prTag(r.avg,tab)+'</div></div></div>'; }).join('');
+    else h+='<div class="tw"><table><thead><tr><th>Date</th><th>Block</th><th>Reading by</th><th class="r">Fruit</th><th class="r">Average kg</th><th class="r">Lowest</th><th class="r">Highest</th><th>Average size</th><th class="r">Brix</th><th>Status</th></tr></thead><tbody>'+
+      list.map(function(r){ var c=prCount(r.size); return '<tr class="click" data-pr="'+r.id+'"><td class="nowrap">'+niceShort(r.date)+'</td><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.by)+'</td><td class="r num">'+(r.n||'')+'</td><td class="r num"><b>'+prF(r.avg)+'</b></td><td class="r num">'+(r.lo!=null?prF(r.lo):'')+'</td><td class="r num">'+(r.hi!=null?prF(r.hi):'')+'</td><td>'+(r.size?prS(r.size)+' mm'+(c?', count '+c:''):'')+'</td><td class="r num">'+(r.brix!=null?prS(r.brix):'')+'</td><td>'+prTag(r.avg,tab)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    h+='<div class="small mute" style="margin-top:8px">'+(PHONE?'Tap':'Click')+' a reading to see the fruit behind it, change it or share it.</div></div>';
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('#prTab button').forEach(function(b){ var on=b.getAttribute('data-v')===tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); b.onclick=function(){ VIEW.prTab=b.getAttribute('data-v'); route(); }; });
+  var first=blocks.length?blocks[0].key:null;
+  function add(){ var k=VIEW.prKey, kb=bl.filter(function(b){ return b.key===k; })[0]; prEdit(null, kb && kb.variety===tab ? k : first); }
+  $('prAdd').onclick=add; if ($('prAdd2')) $('prAdd2').onclick=add;
+  if ($('prShare')) $('prShare').onclick=function(){ prShare(all[all.length-1].date); };
+  el.querySelectorAll('[data-pr]').forEach(function(r){ r.onclick=function(){ prShow(r.getAttribute('data-pr')); }; });
+};
+
+function prEdit(rec, key){
+  var bl=prBlocks(); if (!bl.length) return toast('Load the blocks first (Orchards).');
+  var r=rec?JSON.parse(JSON.stringify(rec)):{date:TODAY(), key:key||bl[0].key, ext:false, kind:'fruit', fruit:[]};
+  var ext=!!r.ext, kind=r.kind||'fruit', cons='';
+  try { cons=localStorage.getItem('prCons')||''; } catch(e){}
+  function val(x){ return x==null?'':esc(x); }
+  var rows=''; for (var i=0;i<10;i++){ var f=(r.fruit||[])[i]||{};
+    rows+='<div class="prrow" data-i="'+i+'"><span class="c">'+(i+1)+'</span><input type="text" inputmode="decimal" data-f="s" aria-label="Fruit '+(i+1)+' size in mm" value="'+val(f.s)+'"><span class="c" data-cnt></span>'+
+      '<input type="text" inputmode="decimal" data-f="a" aria-label="Fruit '+(i+1)+' side 1 in kg" value="'+val(f.a)+'"><input type="text" inputmode="decimal" data-f="b" aria-label="Fruit '+(i+1)+' side 2 in kg" value="'+val(f.b)+'"></div>'; }
+  modal('<h2>'+(rec?'Change reading':'Add reading')+'</h2>'+
+    '<div class="fr"><div><label class="f" for="prBlk">Block</label><select id="prBlk">'+EST_VARS.map(function(c){ return '<optgroup label="'+esc(vShort(c))+'">'+bl.filter(function(b){ return b.variety===c; }).map(function(b){ return '<option value="'+b.key+'"'+(b.key===r.key?' selected':'')+'>'+esc(b.name)+'</option>'; }).join('')+'</optgroup>'; }).join('')+'</select></div>'+
+    '<div><label class="f" for="prDate">Date</label><input type="date" id="prDate" value="'+r.date+'" max="'+TODAY()+'"></div></div>'+
+    '<div><div><label class="f">Who took the reading</label><div class="seg" id="prWho"><button type="button" data-a="who" data-v="0">Farm</button><button type="button" data-a="who" data-v="1">Consultant</button></div></div>'+
+    '<div><label class="f">How</label><div class="seg" id="prMode"><button type="button" data-a="mode" data-v="fruit">Fruit by fruit</button><button type="button" data-a="mode" data-v="avg">Averages only</button></div></div></div>'+
+    '<div id="prNameBox"><label class="f" for="prName">Consultant\'s name (optional)</label><input type="text" id="prName" value="'+val(rec&&rec.ext&&rec.by!=='Consultant'?rec.by:(rec?'':cons))+'"></div>'+
+    '<div id="prFruit"><div class="small mute" style="margin:12px 0 2px">Up to 10 fruit: the size, then one pressure on each side. Leave rows empty if fewer were tested.</div>'+
+      '<div class="prrow prh"><span></span><span>Size mm</span><span class="c">Count</span><span>Side 1 kg</span><span>Side 2 kg</span></div>'+rows+'</div>'+
+    '<div id="prAvg"><div class="small mute" style="margin:12px 0 0">For a report that only gives the averages, such as the consultant\'s.</div><div class="fr">'+
+      '<div><label class="f" for="prAv">Average pressure, kg</label><input type="text" inputmode="decimal" id="prAv" value="'+val(kind==='avg'?r.avg:null)+'"></div>'+
+      '<div><label class="f" for="prN">Fruit tested (optional)</label><input type="text" inputmode="numeric" id="prN" value="'+val(kind==='avg'?r.n:null)+'"></div>'+
+      '<div><label class="f" for="prSz">Average size, mm (optional)</label><input type="text" inputmode="decimal" id="prSz" value="'+val(kind==='avg'?r.size:null)+'"></div></div></div>'+
+    '<div class="prsum" id="prSum"></div>'+
+    '<div class="fr"><div><label class="f" for="prBrix">Sugar, Brix % (optional)</label><input type="text" inputmode="decimal" id="prBrix" value="'+val(r.brix)+'"></div>'+
+    '<div><label class="f" for="prNote">Note (optional)</label><input type="text" id="prNote" value="'+val(r.note)+'"></div></div>'+
+    '<div class="acts"><button class="btn" data-a="close">Cancel</button><button class="btn p" data-a="save">Save reading</button></div>',
+    { who:function(b){ ext=b.getAttribute('data-v')==='1'; if (!rec) kind=ext?'avg':'fruit'; upd(); },
+      mode:function(b){ kind=b.getAttribute('data-v'); upd(); },
+      save:save });
+  var M=$('modal');
+  function blk(){ var k=$('prBlk').value; return bl.filter(function(b){ return b.key===k; })[0]; }
+  function read(){ var a=[]; M.querySelectorAll('#prFruit .prrow[data-i]').forEach(function(row){ var o={}; row.querySelectorAll('input').forEach(function(i){ o[i.getAttribute('data-f')]=prNum(i.value); }); a.push(o); }); return a; }
+  function upd(){
+    var b=blk(), g=prRange(b.variety), avg=null, c=null;
+    $('prFruit').classList.toggle('hide',kind!=='fruit'); $('prAvg').classList.toggle('hide',kind==='fruit'); $('prNameBox').classList.toggle('hide',!ext);
+    M.querySelectorAll('#prWho button').forEach(function(x){ x.classList.toggle('on',(x.getAttribute('data-v')==='1')===ext); });
+    M.querySelectorAll('#prMode button').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-v')===kind); });
+    if (kind==='fruit'){
+      M.querySelectorAll('#prFruit .prrow[data-i]').forEach(function(row){ row.querySelectorAll('input').forEach(function(i){ var n=prNum(i.value), fk=i.getAttribute('data-f');
+          if (fk==='s') row.querySelector('[data-cnt]').textContent=prCount(n)||'';
+          else { i.classList.toggle('hi',n!=null && n>g[0]); i.classList.toggle('lo',n!=null && n<g[1]); } }); });
+      c=prCalc(read()); avg=c?c.avg:null;
+    } else avg=prNum($('prAv').value);
+    var h;
+    if (avg==null) h='<div class="l">Average</div><div style="margin-top:4px">Type the pressures to see the average. Picking range for '+esc(vShort(b.variety))+': '+prF(g[0])+' to '+prF(g[1])+' kg.</div>';
+    else { var s=prStatus(avg,b.variety);
+      h='<div style="display:flex;align-items:center;gap:8px"><div class="l" style="flex:1">'+(c?'Average of '+c.n+' fruit':'Average')+'</div><span class="tag '+s.c+'">'+s.t+'</span></div>'+
+        '<div class="big num">'+prF(avg)+' kg</div><div class="small" style="opacity:.85;margin-top:4px">Picking range for '+esc(vShort(b.variety))+': '+prF(g[0])+' to '+prF(g[1])+' kg</div>';
+      if (c) h+='<div class="pg"><div><b class="num">'+prF(c.lo)+'</b><span>Lowest</span></div><div><b class="num">'+prF(c.hi)+'</b><span>Highest</span></div><div><b class="num">'+(c.size!=null?prS(c.size):'n/a')+'</b><span>'+(c.size!=null?'mm'+(prCount(c.size)?', count '+prCount(c.size):''):'size')+'</span></div></div>'; }
+    $('prSum').innerHTML=h;
+  }
+  M.oninput=function(e){ if (e.target.closest('#prFruit,#prAvg')) upd(); };
+  $('prBlk').onchange=upd;
+  upd();
+  function save(){
+    var b=blk(), date=$('prDate').value, c, bad=null;
+    if (!date) return toast('Choose the date');
+    if (date>TODAY()) return toast('The date cannot be in the future');
+    var o={id:rec?rec.id:uid(), season:S().season, date:date, key:b.key, block:b.block, name:b.name, variety:b.variety, ext:ext, kind:kind, at:rec?rec.at:Date.now(), user:ME.name};
+    o.by = ext ? ($('prName').value.trim()||'Consultant') : (rec && !rec.ext ? rec.by : ME.name);
+    if (kind==='fruit'){
+      var fruit=read().filter(function(f){ return f.s!=null || f.a!=null || f.b!=null; });
+      fruit.forEach(function(f){ [f.a,f.b].forEach(function(p){ if (p!=null && !(p>0 && p<=20)) bad='A pressure of '+p+' kg does not look right'; }); if (f.s!=null && !(f.s>=30 && f.s<=120)) bad='A size of '+f.s+' mm does not look right'; });
+      c=prCalc(fruit); if (!c) return toast('Type at least one pressure');
+      if (bad) return toast(bad);
+      o.fruit=fruit; o.avg=Math.round(c.avg*100)/100; o.lo=c.lo; o.hi=c.hi; o.n=c.n; o.size=c.size!=null?Math.round(c.size*10)/10:null;
+    } else {
+      var a=prNum($('prAv').value); if (a==null) return toast('Type the average pressure');
+      if (!(a>0 && a<=20)) return toast('A pressure of '+a+' kg does not look right');
+      o.fruit=[]; o.avg=a; o.lo=null; o.hi=null; o.n=prNum($('prN').value); o.size=prNum($('prSz').value);
+    }
+    o.brix=prNum($('prBrix').value); o.note=$('prNote').value.trim();
+    Store.put('pressures', o);
+    Store.log(ME.name,(rec?'Changed':'Added')+' pressure reading: '+o.name+', '+niceShort(date)+', '+prF(o.avg)+' kg'+(ext?' ('+o.by+')':''));
+    if (ext && o.by!=='Consultant'){ try { localStorage.setItem('prCons',o.by); } catch(e){} }
+    VIEW.prKey=b.key; VIEW.prTab=b.variety; M.oninput=null;
+    closeModal(); route(); prShow(o.id, true);
+  }
+}
+
+function prShow(id, saved){
+  var r=Store.get('pressures',id); if (!r) return;
+  var g=prRange(r.variety), s=prStatus(r.avg,r.variety), span=g[0]-g[1], top=g[0]+span*0.4, bot=g[1]-span*0.3;
+  function P(v){ return Math.max(0,Math.min(100,(top-v)/(top-bot)*100)); }
+  var before=prAll(r.season).filter(function(x){ return x.key===r.key && !!x.ext===!!r.ext && x.id!==r.id && (x.date<r.date || (x.date===r.date && (x.at||0)<(r.at||0))); }), prev=before[before.length-1];
+  var c=r.kind==='fruit' && r.fruit && r.fruit.length ? prCalc(r.fruit) : null;
+  var h='<h2>'+esc(r.name)+', '+nice(r.date)+'</h2>'+(saved?'<div class="prok">Reading saved</div>':'')+
+    '<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><div class="small mute" style="flex:1">'+esc(vShort(r.variety))+', by '+esc(r.by)+(r.n?', '+r.n+' fruit':'')+'</div><span class="tag '+s.c+'">'+s.t+'</span></div>'+
+    '<div class="num" style="font-size:44px;font-weight:780;line-height:1.1;margin-top:4px">'+prF(r.avg)+' kg</div>'+
+    '<div class="prbar"><i style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><b style="left:'+P(r.avg)+'%"></b></div>'+
+    '<div class="prbarl"><span style="left:0">Hard</span><span style="left:'+P(g[0])+'%;top:16px;transform:translateX(-30%)">Max '+prF(g[0])+'</span><span style="left:'+P(g[1])+'%;top:16px;transform:translateX(-70%)">Min '+prF(g[1])+'</span><span style="right:0">Soft</span></div>';
+  var stats='';
+  if (c){ var up=c.fa.filter(function(x){ return x>g[0]; }).length, dn=c.fa.filter(function(x){ return x<g[1]; }).length;
+    stats+='<div class="stat"><b class="num">'+prF(c.lo)+' to '+prF(c.hi)+'</b><span>Lowest to highest</span></div>';
+    if (c.size!=null) stats+='<div class="stat"><b class="num">'+prS(c.size)+' mm</b><span>Average size'+(prCount(c.size)?', count '+prCount(c.size):'')+'</span></div>';
+    stats+='<div class="stat"><b class="num">'+up+' of '+c.n+'</b><span>Fruit still above the maximum</span></div><div class="stat"><b class="num">'+dn+' of '+c.n+'</b><span>Fruit below the minimum</span></div>';
+  } else if (r.size) stats+='<div class="stat"><b class="num">'+prS(r.size)+' mm</b><span>Average size'+(prCount(r.size)?', count '+prCount(r.size):'')+'</span></div>';
+  if (r.brix!=null) stats+='<div class="stat"><b class="num">'+prS(r.brix)+'</b><span>Sugar, Brix %</span></div>';
+  if (stats) h+='<div class="stats" style="grid-template-columns:repeat(2,1fr)">'+stats+'</div>';
+  if (c && c.ss.length){ var cnt={}; c.ss.forEach(function(mm){ var k=prCount(mm)||'smaller than 120'; cnt[k]=(cnt[k]||0)+1; });
+    h+='<div class="small" style="margin-top:10px"><b>Sizes in the sample:</b> '+Object.keys(cnt).sort(function(a,b){ return (parseInt(a,10)||999)-(parseInt(b,10)||999); }).map(function(k){ return 'count '+k+' × '+cnt[k]; }).join(', ')+'</div>'; }
+  if (r.note) h+='<div class="small" style="margin-top:8px"><b>Note:</b> '+esc(r.note)+'</div>';
+  if (prev){ var df=r.avg-prev.avg, dd=prDays(prev.date,r.date);
+    h+='<div class="small" style="margin-top:10px"><b>Since the last reading:</b> '+(Math.abs(df)<0.05?'no change':(df<0?'down ':'up ')+prF(Math.abs(df))+' kg')+' since '+niceShort(prev.date)+' ('+prF(prev.avg)+' kg)'+(dd>0 && df<-0.05?', about '+(Math.round(-df/dd*100)/100)+' kg a day':'')+'.</div>'; }
+  if (c) h+='<details style="margin-top:10px"><summary class="small" style="cursor:pointer;min-height:32px">The '+r.fruit.length+' fruit</summary><div class="prrow prh"><span></span><span>Size mm</span><span class="c">Count</span><span>Side 1 kg</span><span>Side 2 kg</span></div>'+
+    r.fruit.map(function(f,i){ return '<div class="prrow num" style="margin-top:2px"><span class="c">'+(i+1)+'</span><span>'+(f.s!=null?prS(f.s):'')+'</span><span class="c">'+(prCount(f.s)||'')+'</span><span>'+(f.a!=null?prF(f.a):'')+'</span><span>'+(f.b!=null?prF(f.b):'')+'</span></div>'; }).join('')+'</details>';
+  h+='<div class="acts"><button class="btn d" data-a="del">Delete</button><button class="btn" data-a="edit">Change</button><button class="btn" data-a="share">Share on WhatsApp</button><button class="btn p" data-a="close">Close</button></div>';
+  modal(h, { edit:function(){ prEdit(r); }, share:function(){ prShare(r.date); },
+    del:function(){ if (!window.confirm('Delete this reading of '+r.name+' on '+niceShort(r.date)+'?')) return; Store.del('pressures',r.id); Store.log(ME.name,'Deleted pressure reading: '+r.name+', '+niceShort(r.date)+', '+prF(r.avg)+' kg'); closeModal(); route(); toast('Deleted'); } });
+}
+
+// the message Fanus sends to the packhouse and the export agents (no dashes, plain text)
+function prMsg(date, lang){
+  var A=lang==='af', d=parseYmd(date), rs=prAll().filter(function(r){ return r.date===date; });
+  var dow=A?['So','Ma','Di','Wo','Do','Vr','Sa']:DOW, mon=A?['Jan','Feb','Mrt','Apr','Mei','Jun','Jul','Aug','Sep','Okt','Nov','Des']:MON;
+  var txt={ok:A?'Gereed om te pluk':'Ready to pick', hard:A?'Nog nie gereed nie':'Not ready', soft:A?'Te sag':'Too soft'};
+  var out=[(A?'Sandrivier drukke, ':'Sandrivier pressures, ')+dow[d.getDay()]+' '+d.getDate()+' '+mon[d.getMonth()]+' '+d.getFullYear()];
+  EST_VARS.forEach(function(c){ var v=rs.filter(function(r){ return r.variety===c; }); if (!v.length) return; var g=prRange(c);
+    out.push(''); out.push(vShort(c)+(A?' (pluk tussen ':' (pick between ')+prF(g[0])+(A?' en ':' and ')+prF(g[1])+' kg)');
+    v.forEach(function(r){ var p=[prF(r.avg)+' kg '+(A?'gemiddeld':'average')+(r.lo!=null && r.hi!=null && r.lo!==r.hi?' ('+prF(r.lo)+(A?' tot ':' to ')+prF(r.hi)+')':'')];
+      if (r.n) p.push(r.n+(A?' vrugte':' fruit'));
+      if (r.size) p.push(prS(r.size)+' mm'+(prCount(r.size)?' ('+(A?'telling ':'count ')+prCount(r.size)+')':''));
+      if (r.brix!=null) p.push('Brix '+prS(r.brix));
+      out.push(r.name+(r.ext?(A?' (konsultant)':' (consultant)'):'')+': '+p.join(', ')+'. '+txt[prStatus(r.avg,c).k]+'.'); }); });
+  return out.join('\n');
+}
+function prShare(date){
+  var lang='en', dates=[]; try { lang=localStorage.getItem('prLang')||'en'; } catch(e){}
+  prAll().forEach(function(r){ if (dates.indexOf(r.date)<0) dates.push(r.date); }); dates.reverse();
+  if (dates.indexOf(date)<0) date=dates[0];
+  function msg(){ return lang==='both' ? prMsg(date,'en')+'\n\n'+prMsg(date,'af') : prMsg(date,lang); }
+  modal('<h2>Send the readings</h2><div class="small mute">One message with all the readings of the day. You choose who gets it in WhatsApp.</div>'+
+    '<div class="fr"><div><label class="f" for="prDay">Day</label><select id="prDay">'+dates.slice(0,20).map(function(d){ return '<option value="'+d+'"'+(d===date?' selected':'')+'>'+nice(d)+'</option>'; }).join('')+'</select></div>'+
+    '<div><label class="f">Language</label><div class="seg" id="prLang"><button type="button" data-a="lang" data-v="en">English</button><button type="button" data-a="lang" data-v="af">Afrikaans</button><button type="button" data-a="lang" data-v="both">Both</button></div></div></div>'+
+    '<div class="wa" id="prMsg"></div>'+
+    '<div class="acts"><button class="btn" data-a="close">Close</button><button class="btn" data-a="copy">Copy the text</button><a class="btn p" id="prWa" target="_blank" rel="noopener">Share on WhatsApp</a></div>',
+    { lang:function(b){ lang=b.getAttribute('data-v'); try { localStorage.setItem('prLang',lang); } catch(e){} upd(); },
+      copy:function(){ var t=msg(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast('Copied'); }, function(){ toast('Could not copy. Select the text and copy it.'); }); else toast('Select the text and copy it.'); } });
+  function upd(){ $('prMsg').textContent=msg(); $('prWa').href='https://wa.me/?text='+encodeURIComponent(msg());
+    $('modal').querySelectorAll('#prLang button').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-v')===lang); }); }
+  $('prDay').onchange=function(){ date=this.value; upd(); };
+  upd();
+}
+// three lines on the Season page
+function prSeasonCard(){
+  var all=prAll(), bl=prBlocks();
+  var h='<div class="card"><div class="bar" style="margin-bottom:2px"><h3 style="margin:0;margin-right:auto">Pressure</h3><a href="#pressure" class="small">See readings</a></div>';
+  EST_VARS.forEach(function(c){ var g=prRange(c), mine=bl.filter(function(b){ return b.variety===c; });
+    var sts=mine.map(function(b){ return prState(all.filter(function(r){ return r.key===b.key; })); }).filter(Boolean), tag, line;
+    if (!sts.length){ tag='<span class="tag">No readings</span>'; line='No readings yet this season. Picking range '+prF(g[0])+' to '+prF(g[1])+' kg.'; }
+    else { var ok=sts.filter(function(s){ return s.status.k==='ok'; }).length, soft=sts.filter(function(s){ return s.status.k==='soft'; }).length, latest='';
+      sts.forEach(function(s){ if (s.last.date>latest) latest=s.last.date; });
+      tag = soft ? '<span class="tag r">'+soft+' too soft</span>' : ok ? '<span class="tag g">'+ok+' of '+mine.length+' block'+(mine.length>1?'s':'')+' ready</span>' : '<span class="tag a">Not ready</span>';
+      line=sts.map(function(s){ return esc(s.last.name)+' at '+prF(s.last.avg)+' kg'; }).join(', ')+'. Read '+niceShort(latest)+'.';
+      var tm=sts.filter(function(s){ return s.toMax; }).map(function(s){ return s.toMax; });
+      if (!ok && !soft && tm.length) line+=' About '+Math.min.apply(null,tm)+' day'+(Math.min.apply(null,tm)>1?'s':'')+' to the maximum of '+prF(g[0])+' kg.'; }
+    h+='<div class="list-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>'+esc(vShort(c))+'</b><div class="small mute">'+line+'</div></div>'+tag+'</div>'; });
+  return h+'</div>';
+}
+
 /* ---------------- ORCHARDS ---------------- */
 VIEWS.orchards=function(el){
   var blocks=Store.all('blocks').sort(function(a,b){return +a.id-+b.id;});
@@ -1485,6 +1788,11 @@ VIEWS.settings=function(el){
     st.sessions.map(function(s,i){ return '<div class="fr"><div><label class="f">Session '+(i+1)+' starts</label><input type="time" data-ss="'+i+'|0" value="'+s[0]+'"></div><div><label class="f">ends</label><input type="time" data-ss="'+i+'|1" value="'+s[1]+'"></div></div>'; }).join('')+
     '<div class="fr">'+st.teams.map(function(t,i){ return '<div><label class="f">Team '+(i+1)+' name</label><input type="text" data-tn="'+i+'" value="'+esc(t.name)+'"></div>'; }).join('')+'</div>'+
     '<div class="acts"><button class="btn p" id="sSave2">Save</button></div></div></div>';
+  h+='<div class="card"><h3>Picking pressure (kg)</h3><div class="small mute">Pick when a block\'s average pressure is between the maximum and the minimum. Below the minimum the packhouse may block the fruit.</div>'+
+    EST_VARS.map(function(c){ var g=prRange(c); return '<div class="fr"><div><label class="f">'+esc(vShort(c))+' maximum</label><input type="number" step="0.1" min="1" max="20" data-prx="'+c+'|0" value="'+g[0]+'"></div><div><label class="f">'+esc(vShort(c))+' minimum</label><input type="number" step="0.1" min="1" max="20" data-prx="'+c+'|1" value="'+g[1]+'"></div></div>'; }).join('')+
+    '<div class="acts"><button class="btn p" id="sSave3">Save</button></div>'+
+    '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;min-height:32px">Size to count table</summary><div class="tw"><table><thead><tr><th>Count</th><th class="r">Weight (g)</th><th class="r">Size from (mm)</th></tr></thead><tbody>'+
+    PR_COUNTS.map(function(x){ return '<tr><td>'+x[0]+'</td><td class="r num">'+x[2]+'</td><td class="r num">'+x[1]+'</td></tr>'; }).join('')+'</tbody></table></div><div class="small mute" style="margin-top:6px">A size on the boundary counts as the bigger fruit: 71 mm is count 60.</div></details></div>';
   var audit=Store.all('audit').sort(function(a,b){return b.t-a.t;}).slice(0,40);
   h+='<div class="card"><h3>Change log</h3><div class="small mute" style="margin-bottom:6px">Every correction, loan, bin entry and setting change, with who and when.</div>'+
     audit.map(function(a){ var d=new Date(a.t); return '<div class="list-row small" style="align-items:flex-start"><span class="mute num" style="width:96px;flex:none">'+d.getDate()+' '+MON[d.getMonth()]+' '+hm(a.t)+'</span><b style="width:110px;flex:none;overflow-wrap:anywhere">'+esc(whoName(a.who))+'</b><span class="audit-what">'+esc(a.what)+'</span></div>'; }).join('')+'</div>';
@@ -1506,6 +1814,12 @@ VIEWS.settings=function(el){
     s.ratePerBag=Math.max(0,parseFloat($('sRate').value)||0); s.bagsPerBin=Math.max(1,parseInt($('sBpb').value,10)||45); s.repeatMin=Math.max(0,parseFloat($('sRep').value)||0);
     s.kgExport=Math.max(1,parseFloat($('sKgE').value)||470); s.kgJuice=Math.max(1,parseFloat($('sKgJ').value)||445);
     Store.setSettings(s,ME.name,'Settings: rate '+R(o[0])+' → '+R(s.ratePerBag)+', bags/bin '+o[1]+' → '+s.bagsPerBin+', repeat '+o[2]+' → '+s.repeatMin+' min, bin kg '+s.kgExport+' export / '+s.kgJuice+' juice'); toast('Saved'); };
+  $('sSave3').onclick=function(){ var s=JSON.parse(JSON.stringify(st)), pr={}, bad='';
+    EST_VARS.forEach(function(c){ pr[c]=prRange(c).slice(); });
+    el.querySelectorAll('[data-prx]').forEach(function(i){ var p=i.getAttribute('data-prx').split('|'), n=parseFloat(i.value); if (n>0) pr[p[0]][+p[1]]=n; });
+    EST_VARS.forEach(function(c){ if (!(pr[c][0]>pr[c][1])) bad=vShort(c); });
+    if (bad) return toast(bad+': the maximum must be higher than the minimum');
+    s.pressure=pr; Store.setSettings(s,ME.name,'Picking pressure ranges: '+EST_VARS.map(function(c){ return vShort(c)+' '+pr[c][0]+' to '+pr[c][1]+' kg'; }).join(', ')); toast('Saved'); };
   $('sSave2').onclick=function(){ var s=JSON.parse(JSON.stringify(st));
     el.querySelectorAll('[data-ss]').forEach(function(i){ var p=i.getAttribute('data-ss').split('|'); if (i.value) s.sessions[+p[0]][+p[1]]=i.value; });
     el.querySelectorAll('[data-tn]').forEach(function(i){ s.teams[+i.getAttribute('data-tn')].name=i.value.trim()||s.teams[+i.getAttribute('data-tn')].name; });
