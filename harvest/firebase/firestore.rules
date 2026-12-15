@@ -64,8 +64,8 @@ service cloud.firestore {
       allow delete: if office();
     }
 
-    // every single tap, kept as the raw record. Never changed or deleted from the app.
-    match /scans/{id}    { allow create: if staff(); allow read: if office(); }
+    // every single tap, kept as the raw record. Never changed. Only the admin's season clean-up deletes them.
+    match /scans/{id}    { allow create: if staff(); allow read: if office(); allow delete: if admin(); }
     match /dayFlags/{id} { allow read: if office(); allow write: if staff(); }
 
     // each FORT 1 reports its battery every few minutes, under its own login id
@@ -81,7 +81,7 @@ service cloud.firestore {
     match /loans/{id} {
       allow read: if office();
       allow create, update: if office() && !weekPaid(request.resource.data.week);
-      allow delete: if office() && !weekPaid(resource.data.week);
+      allow delete: if (office() && !weekPaid(resource.data.week)) || admin();
     }
 
     match /audit/{id} {

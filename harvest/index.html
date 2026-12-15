@@ -434,7 +434,7 @@ label.f{display:block;font-size:13px;font-weight:620;color:var(--mute);margin:10
    ===================================================================== */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signOut as fbSignOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, connectFirestoreEmulator, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocFromServer, query, where, orderBy, limit, increment, writeBatch, waitForPendingWrites, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, connectFirestoreEmulator, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocs, getDocFromServer, query, where, orderBy, limit, increment, writeBatch, waitForPendingWrites, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 (function(){
 'use strict';
 // Firebase project (Kettel). Not a secret: the access rules protect the data.
@@ -442,7 +442,7 @@ var FIREBASE_CONFIG = window.HT_CONFIG || null;
 var EMU = /[?&]emu=1/.test(location.search);
 var TEST = /[?&]test=1/.test(location.search);
 var ADMIN_EMAIL = 'wian@kettel.co.za';
-var APP_VERSION = '1.10.0';
+var APP_VERSION = '1.10.1';
 var HIST = {"2025":[["2025-01-20","EBC",55,30],["2025-01-21","EBC",59,30],["2025-01-22","EBC",59,30],["2025-01-23","EBC",53,32],["2025-01-24","EBC",40,25],["2025-01-27","EBC",0,27],["2025-01-28","EBC",0,21],["2025-01-29","EBC",0,13],["2025-02-06","PTR",30,17],["2025-02-07","PTR",30,21],["2025-02-10","PTR",30,24],["2025-02-11","PTR",39,39],["2025-02-12","PTR",49,53],["2025-02-13","PTR",39,53],["2025-02-14","PTR",51,56],["2025-02-17","PTR",35,30],["2025-02-18","PTR",57,39],["2025-02-19","PTR",47,63],["2025-02-20","PTR",49,37],["2025-02-21","PTR",37,45],["2025-02-24","PTR",43,58],["2025-02-25","PTR",10,31],["2025-03-11","FRL",55,8],["2025-03-12","FRL",59,9],["2025-03-13","FRL",69,14],["2025-03-14","FRL",56,5],["2025-03-17","FRL",77,14],["2025-03-18","FRL",36,9],["2025-01-20","RSM",7,1],["2025-01-21","RSM",9,2],["2025-01-22","RSM",7,2],["2025-01-23","RSM",0,5],["2025-01-26","CLP",4,2],["2025-01-27","CLP",0,8],["2025-01-28","CLP",0,3]],"2026":[["2026-01-07","EBC",30,13],["2026-01-08","EBC",19,16],["2026-01-09","EBC",8,5],["2026-01-14","EBC",23,16],["2026-01-15","EBC",22,17],["2026-01-18","EBC",20,14],["2026-01-19","EBC",21,28],["2026-01-20","EBC",17,18],["2026-01-21","EBC",0,29],["2026-01-22","EBC",2,33],["2026-01-23","EBC",0,0],["2026-01-24","EBC",2,38],["2026-01-27","EBC",5,45],["2026-01-28","EBC",0,8],["2026-02-16","PTR",34,31],["2026-02-17","PTR",55,45],["2026-02-18","PTR",52,50],["2026-02-19","PTR",57,54],["2026-02-20","PTR",54,54],["2026-02-21","PTR",24,21],["2026-02-23","PTR",40,45],["2026-02-24","PTR",36,57],["2026-02-25","PTR",40,51],["2026-02-26","PTR",0,124],["2026-02-27","PTR",0,85],["2026-03-02","PTR",0,79],["2026-03-03","PTR",0,88],["2026-03-04","PTR",0,70],["2026-03-05","PTR",0,102],["2026-03-06","PTR",0,28],["2026-03-09","FRL",94,11],["2026-03-10","FRL",94,15],["2026-03-11","FRL",82,20],["2026-03-12","FRL",80,20],["2026-03-13","FRL",70,21],["2026-03-16","FRL",70,15],["2026-03-17","FRL",35,22],["2026-01-20","RSM",0,18],["2026-01-21","RSM",0,25],["2026-01-22","RSM",0,9],["2026-01-20","CLP",0,6],["2026-01-21","CLP",0,9],["2026-01-22","CLP",0,2]]};   // whiteboard bins: [date, variety, export, juice]; juice includes canning (2025)
 
 var VARIETIES = [
@@ -551,6 +551,7 @@ var Store = (function(){
       track(setDoc(doc(db,col,id), f, {merge:true}), col); },
     add:function(col,obj){ var id=obj.id||uid(); track(setDoc(doc(db,col,id), clean(obj)), col); return id; },
     del:function(col,id){ delete mem[col][id]; track(deleteDoc(doc(db,col,id)), col); notify(col); },
+    db:function(){ return db; },   // only for the admin's season clean-up
     log:function(who,what){ var id=Date.now()+'-'+Math.random().toString(36).slice(2,7); var e={t:Date.now(),who:who,what:what};
       mem.audit[id]=Object.assign({id:id},e); track(setDoc(doc(db,'audit',id), e), 'change log'); },
     local:function(col,obj){ mem[col][obj.id]=obj; notify(col); },
@@ -1409,6 +1410,44 @@ function estTrackCard(v){
   return h;
 }
 
+/* ---------------- CLEAR PICKER DATA (admin only) ---------------- */
+// Everything that belongs to pickers and picking. NOT estimates, pressures, bloom, blocks, settings, users, devices or the change log.
+var WIPE=[['workers','pickers'],['bands','bands'],['pickerDays','picker days (bags)'],['scans','band scans'],['teamDays','team set-ups'],['attendance','attendance records'],['dayFlags','day notes'],['bins','bin entries'],['paidWeeks','paid weeks'],['loans','loans and deductions']];
+function wipeAsk(){
+  if (ME.role!=='admin') return;
+  if (!navigator.onLine) return toast('You need signal for this');
+  toast('Counting...');
+  Promise.all(WIPE.map(function(w){ return getDocs(collection(Store.db(),w[0])).then(function(sn){ return sn.docs; }, function(){ return null; }); })).then(function(found){
+    var total=0, rows=WIPE.map(function(w,i){ var n=found[i]?found[i].length:0; total+=n; return '<div class="list-row small"><span style="flex:1">'+w[1]+'</span><b class="num">'+(found[i]?fmt(n):'cannot read')+'</b></div>'; }).join('');
+    modal('<h2>Start the season from scratch</h2><div class="note">First check that both FORT 1 phones show "All sent". A phone that still holds unsent bags will send them after the clean-up.</div>'+
+      '<div class="small" style="margin:10px 0 4px"><b>This will be deleted for good:</b></div>'+rows+
+      '<div class="small mute" style="margin-top:10px">Kept: estimates, pressure readings, bloom dates, blocks and tree counts, settings, logins, phones and the change log.</div>'+
+      '<label class="f" for="wpType">Type DELETE to confirm</label><input type="text" id="wpType" autocomplete="off" autocapitalize="characters">'+
+      '<div class="small" id="wpMsg" style="margin-top:8px"></div>'+
+      '<div class="acts"><button class="btn" data-a="close">Cancel</button><button class="btn d" data-a="wipe" id="wpGo">Delete '+fmt(total)+' records</button></div>',
+      { wipe:function(){
+          if ($('wpType').value.trim().toUpperCase()!=='DELETE') return toast('Type DELETE to confirm');
+          $('wpGo').disabled=true; var done=[], failed=[], i=0;
+          function next(){
+            if (i>=WIPE.length) return finish();
+            var w=WIPE[i], docs=found[i]||[]; i++;
+            if ($('wpMsg')) $('wpMsg').textContent='Deleting '+w[1]+'...';
+            var chain=Promise.resolve();
+            for (var k=0;k<docs.length;k+=400) (function(part){ chain=chain.then(function(){ var b=writeBatch(Store.db()); part.forEach(function(d){ b.delete(d.ref); }); return b.commit(); }); })(docs.slice(k,k+400));
+            chain.then(function(){ if (docs.length) done.push(fmt(docs.length)+' '+w[1]); }, function(){ failed.push(w[1]); }).then(next);
+          }
+          function finish(){
+            Store.log(ME.name,'Cleared picker data for a fresh season: '+(done.join(', ')||'nothing to delete')+(failed.length?'. NOT deleted: '+failed.join(', '):''));
+            modal('<h2>'+(failed.length?'Partly done':'Done')+'</h2><div class="small">'+(done.length?'Deleted: '+esc(done.join(', '))+'.':'There was nothing to delete.')+'</div>'+
+              (failed.length?'<div class="note" style="margin-top:10px">Could not delete: '+esc(failed.join(', '))+'. Paste the latest Firebase rules, then run this again.</div>':'')+
+              '<div class="acts"><button class="btn p" data-a="close">Close</button></div>',{});
+            route();
+          }
+          next();
+        } });
+  });
+}
+
 /* ---------------- PRESSURE (drukke) ---------------- */
 // Picking window per variety in kg, from the list on the office wall: [maximum, minimum]. Editable in Settings.
 var PR_DEF={EBC:[10,7.2],PTR:[8,5],FRL:[6.8,4.6]};
@@ -1803,6 +1842,7 @@ VIEWS.settings=function(el){
         return '<tr><td class="full"><b>'+esc(u.email)+'</b></td><td><input type="text" data-un="'+u.id+'" value="'+esc(u.name||'')+'" placeholder="Name"></td><td><select data-ur="'+u.id+'"'+(u.id===ME.uid?' disabled':'')+'>'+
           [['pending','Waiting'],['office','Office'],['admin','Admin'],['scanner|T1','FORT 1 · '+teamName('T1')],['scanner|T2','FORT 1 · '+teamName('T2')],['disabled','Switched off']].map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></td><td>'+(u.role==='disabled' && u.id!==ME.uid ? '<button class="btn sm" data-udel="'+u.id+'">Remove</button>' : '')+'</td></tr>'; }).join('')+
       '</tbody></table></div></div>';
+    h+='<div class="card"><h3>Start the season from scratch</h3><div class="small mute" style="margin-bottom:10px">Deletes all pickers, bands, bags, scans, attendance, bins and pay records, for example after testing. Estimates, pressure readings, bloom dates, blocks, settings and logins are kept.</div><button class="btn d" id="sWipe">Clear picker data...</button></div>';
   }
   h+='<div class="card" style="border-style:dashed"><h3>About</h3><div class="mute small">Harvest Tracker version '+APP_VERSION+'. Data is stored in Firebase (Kettel) with a copy on each device, so screens keep working without signal and catch up when it returns.</div></div>';
   el.innerHTML=h;
@@ -1814,6 +1854,7 @@ VIEWS.settings=function(el){
     s.ratePerBag=Math.max(0,parseFloat($('sRate').value)||0); s.bagsPerBin=Math.max(1,parseInt($('sBpb').value,10)||45); s.repeatMin=Math.max(0,parseFloat($('sRep').value)||0);
     s.kgExport=Math.max(1,parseFloat($('sKgE').value)||470); s.kgJuice=Math.max(1,parseFloat($('sKgJ').value)||445);
     Store.setSettings(s,ME.name,'Settings: rate '+R(o[0])+' → '+R(s.ratePerBag)+', bags/bin '+o[1]+' → '+s.bagsPerBin+', repeat '+o[2]+' → '+s.repeatMin+' min, bin kg '+s.kgExport+' export / '+s.kgJuice+' juice'); toast('Saved'); };
+  if ($('sWipe')) $('sWipe').onclick=wipeAsk;
   $('sSave3').onclick=function(){ var s=JSON.parse(JSON.stringify(st)), pr={}, bad='';
     EST_VARS.forEach(function(c){ pr[c]=prRange(c).slice(); });
     el.querySelectorAll('[data-prx]').forEach(function(i){ var p=i.getAttribute('data-prx').split('|'), n=parseFloat(i.value); if (n>0) pr[p[0]][+p[1]]=n; });
